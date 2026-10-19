@@ -16,78 +16,101 @@ export const AppDownloadPopup = () => {
     };
 
     window.addEventListener("scroll", handleScroll);
+
     return () => window.removeEventListener("scroll", handleScroll);
   }, [dismissed]);
 
   if (dismissed) return null;
 
   return (
-    <>
+    <div
+      className={`fixed bottom-0 left-0 right-0 z-[999] transition-transform duration-300 ease-out ${
+        visible ? "translate-y-0" : "translate-y-full"
+      }`}
+    >
       {/* Sticky Bottom Banner */}
-      <div
-        className={`fixed bottom-0 left-0 right-0 z-[999] transition-transform duration-300 ease-out ${
-          visible ? "translate-y-0" : "translate-y-full"
-        }`}
-      >
-        <div className="bg-gradient-to-r from-[#0a1535] via-[#132a5c] to-[#0a1535] text-white shadow-[0_-10px_40px_rgba(0,0,0,0.3)] border-t border-white/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-5 flex items-center justify-between gap-4">
-            {/* LEFT: Icon + Text */}
-            <div className="flex items-center gap-4 min-w-0">
-              <div className="hidden sm:flex flex-shrink-0 w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 items-center justify-center text-2xl shadow-lg">
-                📱
+      <div className="relative overflow-hidden bg-gradient-to-r from-[#0a1535] via-[#0a2a4a] to-emerald-900 text-white shadow-[0_-10px_40px_rgba(0,0,0,0.3)] border-t border-emerald-400/20">
+        {/* Decorative Green Glow */}
+        <div className="absolute -top-12 right-1/4 w-32 h-32 bg-emerald-400/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-12 right-10 w-28 h-28 bg-blue-400/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-4 sm:py-5 flex items-center justify-between gap-3 sm:gap-4">
+          {/* LEFT: Icon + Text */}
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+            <div className="hidden sm:flex flex-shrink-0 w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-emerald-600 items-center justify-center text-2xl shadow-lg shadow-emerald-950/30 border border-white/10">
+              📱
+            </div>
+
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 mb-1">
+                <p className="text-sm sm:text-base font-bold text-white">
+                  Get the BheemLoan App
+                </p>
+
+                <span className="hidden sm:inline-block bg-emerald-400 text-[#0a1535] text-[10px] font-extrabold px-2 py-0.5 rounded-full">
+                  NEW
+                </span>
               </div>
 
-              <div className="min-w-0">
-                <div className="flex items-center gap-2 mb-0.5">
-                  <p className="text-sm sm:text-base font-bold truncate">
-                    Get the KeshvaCredit App
-                  </p>
-                  <span className="hidden sm:inline-block bg-yellow-400 text-[#0a1535] text-[10px] font-bold px-2 py-0.5 rounded">
-                    NEW
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-300 truncate">
-                  Manage loans, track EMI & check CIBIL score on the go
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Manage loans, track EMI & check CIBIL score on the go
+              </p>
+            </div>
+          </div>
+
+          {/* RIGHT: Store Buttons + Close */}
+          <div className="flex items-center gap-2 sm:gap-2.5 flex-shrink-0">
+            {/* Google Play */}
+            <button
+              type="button"
+              className="hidden sm:flex items-center gap-2.5 bg-white/10 hover:bg-emerald-500/20 border border-white/20 hover:border-emerald-400/50 rounded-xl px-3 sm:px-4 py-2.5 transition-all duration-200"
+            >
+              <span className="text-xl">▶️</span>
+              <div className="text-left leading-tight">
+                <p className="text-[9px] text-slate-300">GET IT ON</p>
+                <p className="text-xs font-semibold whitespace-nowrap">
+                  Google Play
                 </p>
               </div>
-            </div>
+            </button>
 
-            {/* RIGHT: Store buttons + Close */}
-            <div className="flex items-center gap-2.5 flex-shrink-0">
-              <button className="hidden sm:flex items-center gap-2.5 bg-black/40 hover:bg-black/60 border border-white/20 rounded-lg px-4 py-2.5 transition">
-                <span className="text-xl">▶️</span>
-                <div className="text-left leading-none">
-                  <p className="text-[9px] text-slate-300">GET IT ON</p>
-                  <p className="text-xs font-semibold">Google Play</p>
-                </div>
-              </button>
+            {/* App Store */}
+            <button
+              type="button"
+              className="hidden sm:flex items-center gap-2.5 bg-white/10 hover:bg-emerald-500/20 border border-white/20 hover:border-emerald-400/50 rounded-xl px-3 sm:px-4 py-2.5 transition-all duration-200"
+            >
+              <span className="text-xl">🍎</span>
+              <div className="text-left leading-tight">
+                <p className="text-[9px] text-slate-300">DOWNLOAD ON</p>
+                <p className="text-xs font-semibold whitespace-nowrap">
+                  App Store
+                </p>
+              </div>
+            </button>
 
-              <button className="hidden sm:flex items-center gap-2.5 bg-black/40 hover:bg-black/60 border border-white/20 rounded-lg px-4 py-2.5 transition">
-                <span className="text-xl">🍎</span>
-                <div className="text-left leading-none">
-                  <p className="text-[9px] text-slate-300">Download on</p>
-                  <p className="text-xs font-semibold">App Store</p>
-                </div>
-              </button>
+            {/* Mobile Download */}
+            <button
+              type="button"
+              className="sm:hidden bg-gradient-to-r from-emerald-400 to-green-500 hover:from-emerald-300 hover:to-green-400 text-[#0a1535] text-xs font-bold px-3.5 py-2.5 rounded-lg whitespace-nowrap shadow-md shadow-emerald-950/20 transition-all duration-200"
+            >
+              Download
+            </button>
 
-              <button className="sm:hidden bg-white text-[#0a1535] text-sm font-bold px-4 py-2.5 rounded-lg whitespace-nowrap">
-                Download
-              </button>
-
-              <button
-                onClick={() => {
-                  setDismissed(true);
-                  setVisible(false);
-                }}
-                aria-label="Close banner"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-red-500 text-white flex items-center justify-center text-base transition flex-shrink-0"
-              >
-                ✕
-              </button>
-            </div>
+            {/* Close */}
+            <button
+              type="button"
+              onClick={() => {
+                setDismissed(true);
+                setVisible(false);
+              }}
+              aria-label="Close banner"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/10 hover:bg-red-500 border border-white/10 text-white flex items-center justify-center text-sm transition-all duration-200 flex-shrink-0"
+            >
+              ✕
+            </button>
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 };

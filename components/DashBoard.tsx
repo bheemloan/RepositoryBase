@@ -3,6 +3,8 @@ import { useState, useEffect, useMemo, useRef } from "react";
 import { AppDownloadPopup } from "./AppDownloadPopup";
 import { CalculatorModal, CalculatorType } from "./CalculatorModal";
 import { FinancialSolutions } from "./FinancialSolutions";
+import { DotLottieReact } from "@lottiefiles/dotlottie-react";
+import loanAnimation from "../public/animations/loan-animation";
 /* ============ COUNT UP COMPONENT ============ */
 const CountUp = ({
   end,
@@ -21,7 +23,6 @@ const CountUp = ({
   const [hasStarted, setHasStarted] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
 
-  // IntersectionObserver — jab visible ho tab start
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -41,7 +42,6 @@ const CountUp = ({
     return () => observer.disconnect();
   }, [hasStarted]);
 
-  // Count animation
   useEffect(() => {
     if (!hasStarted) return;
 
@@ -56,7 +56,7 @@ const CountUp = ({
       const eased = 1 - Math.pow(1 - progress, 3);
       setCount(eased * end);
 
-      if (progress < 1) {
+      if (progress < 2) {
         rafId = requestAnimationFrame(animate);
       } else {
         setCount(end);
@@ -83,28 +83,28 @@ const CountUp = ({
 
 export const DashBoard = (props: {}) => {
   /* ============ HERO CAROUSEL STATE ============ */
+
   const slides = useMemo(
     () => [
       {
-        image: `https://picsum.photos/seed/${Math.floor(Math.random() * 1000)}/1200/800`,
-        alt: "Loan 1",
+        image: "/images/img1.png",
+        alt: "Personal Loan",
       },
       {
-        image: `https://picsum.photos/seed/${Math.floor(Math.random() * 1000) + 1000}/1200/800`,
-        alt: "Loan 2",
+        image: "/images/img1.png",
+        alt: "Instant Loan Approval",
       },
       {
-        image: `https://picsum.photos/seed/${Math.floor(Math.random() * 1000) + 2000}/1200/800`,
-        alt: "Loan 3",
+        image: "/images/img1.png",
+        alt: "Business Loan",
       },
       {
-        image: `https://picsum.photos/seed/${Math.floor(Math.random() * 1000) + 3000}/1200/800`,
-        alt: "Loan 4",
+        image: "/images/img1.png",
+        alt: "Easy Online Loans",
       },
     ],
     [],
   );
-
   const [current, setCurrent] = useState(0);
 
   // ✅ Calculator modal state — DashBoard ke andar
@@ -342,11 +342,9 @@ export const DashBoard = (props: {}) => {
 
   return (
     <>
-      {/* ============ MODALS ============ */}
       <AppDownloadPopup />
       <CalculatorModal type={calcType} onClose={() => setCalcType(null)} />
 
-      {/* ============ GLOBAL KEYFRAMES ============ */}
       <style jsx global>{`
         @keyframes scroll {
           0% {
@@ -364,25 +362,25 @@ export const DashBoard = (props: {}) => {
         }
       `}</style>
 
-      {/* =========================================================
-          1. HERO SECTION
-      ========================================================= */}
-      <section className="bg-gradient-to-b from-[#e8f0fe] to-white pt-6 pb-8 px-4 sm:px-8 lg:px-16">
+      <section className="bg-gradient-to-b from-emerald-50 via-[#f0fdf7] to-white pt-6 pb-8 px-4 sm:px-8 lg:px-16">
         <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           <div className="space-y-3 order-1">
-            <span className="inline-block bg-blue-100 text-blue-700 text-[11px] font-semibold px-3 py-1 rounded-full">
+            <span className="inline-block bg-emerald-100 text-emerald-800 text-[11px] font-semibold px-3 py-1 rounded-full">
               ⚡ Instant Approval in 10 Minutes
             </span>
+
             <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#0a1535] leading-snug">
               Apply Loans Online with{" "}
-              <span className="text-blue-600">Instant Approval</span> & Free
+              <span className="text-emerald-700">Instant Approval</span> & Free
               Credit Score
             </h1>
+
             <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-              Home, Personal, Business, Car, or Gold Loan — KeshvaCredit offers
+              Home, Personal, Business, Car, or Gold Loan — BheemLoan offers
               competitive rates, flexible tenures, and a 100% digital process.
               Trusted by millions across India.
             </p>
+
             <ul className="space-y-1.5 pt-1">
               {[
                 "Curated options from multiple lenders",
@@ -394,24 +392,26 @@ export const DashBoard = (props: {}) => {
                   key={i}
                   className="flex items-center gap-2 text-xs sm:text-sm text-slate-700"
                 >
-                  <span className="flex-shrink-0 w-4 h-4 rounded-full bg-green-500 text-white flex items-center justify-center text-[9px] font-bold">
+                  <span className="flex-shrink-0 w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[9px] font-bold">
                     ✓
                   </span>
                   {item}
                 </li>
               ))}
             </ul>
+
             <div className="flex flex-wrap gap-3 pt-2">
-              <button className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow-md transition hover:scale-105">
+              <button className="bg-gradient-to-r from-[#0a1535] to-emerald-700 hover:from-[#0a2a4a] hover:to-emerald-800 text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow-md shadow-emerald-900/15 transition hover:scale-105">
                 Apply Now →
               </button>
-              <button className="bg-white hover:bg-slate-50 text-[#0a1535] text-sm font-semibold px-5 py-2.5 rounded-lg border border-slate-300 transition">
+
+              <button className="bg-white hover:bg-emerald-50 text-[#0a1535] text-sm font-semibold px-5 py-2.5 rounded-lg border border-emerald-200 transition">
                 Check Eligibility
               </button>
             </div>
 
-            {/* ✅ ANIMATED STATS */}
-            <div className="grid grid-cols-3 gap-4 pt-4 border-t border-slate-200">
+            {/* Animated Stats */}
+            <div className="grid grid-cols-3 gap-4 pt-4 border-t border-emerald-100">
               {heroStats.map((s, i) => (
                 <div key={i}>
                   <p className="text-sm lg:text-base font-bold text-[#0a1535]">
@@ -429,61 +429,49 @@ export const DashBoard = (props: {}) => {
             </div>
           </div>
 
-          <div className="relative overflow-hidden order-2">
-            <div
-              className="flex transition-transform duration-700 ease-in-out"
-              style={{ transform: `translateX(-${current * 100}%)` }}
-            >
-              {slides.map((slide, i) => (
-                <img
-                  key={i}
-                  src={slide.image}
-                  alt={slide.alt}
-                  className="flex-shrink-0 w-full h-[180px] sm:h-[220px] lg:h-[280px] object-cover"
-                />
-              ))}
-            </div>
-            <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5">
-              {slides.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setCurrent(i)}
-                  className={`h-1.5 rounded-full transition-all ${current === i ? "w-5 bg-white" : "w-1.5 bg-white/60"}`}
-                />
-              ))}
+          <div className="order-2 w-full min-w-0">
+            <div className="w-full h-[220px] sm:h-[300px] lg:h-[380px] overflow-hidden">
+              <DotLottieReact
+                src="/animations/loan-animation.json"
+                loop
+                autoplay
+                style={{ width: "100%", height: "100%" }}
+              />
             </div>
           </div>
         </div>
       </section>
 
-      {/* =========================================================
-          2. OUR PARTNERS — AUTO SCROLL
-      ========================================================= */}
-      <section className="bg-white py-10 px-4 sm:px-8 lg:px-16 border-y border-slate-100">
+      <section className="bg-white py-12 px-4 sm:px-8 lg:px-16 border-y border-slate-100">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-6">
-            <h2 className="text-lg lg:text-xl font-bold text-[#0a1535]">
+          <div className="text-center mb-8">
+            <h2 className="text-xl lg:text-2xl font-bold text-[#0a1535]">
               Our Trusted Partners
             </h2>
-            <p className="text-slate-500 text-[11px] mt-1">
+
+            <p className="text-slate-600 text-sm mt-2">
               Banks, NBFCs, Mutual Funds & Fintech platforms
             </p>
           </div>
+
           <div className="relative overflow-hidden">
             <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 z-10 bg-gradient-to-r from-white to-transparent" />
+
             <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 z-10 bg-gradient-to-l from-white to-transparent" />
-            <div className="flex gap-5 w-max animate-scroll">
+
+            <div className="flex gap-6 w-max animate-scroll">
               {[...partners, ...partners].map((p, i) => (
                 <div
                   key={i}
-                  className="flex-shrink-0 w-32 h-20 bg-white rounded-xl border border-slate-200 hover:border-blue-400 hover:shadow-md transition flex flex-col items-center justify-center gap-1.5 px-2"
+                  className="flex-shrink-0 w-48 h-32 bg-white rounded-xl border border-slate-200 hover:border-blue-400 hover:shadow-md transition-all duration-300 flex flex-col items-center justify-center gap-2 px-4"
                 >
                   <img
                     src={p.logo}
                     alt={p.name}
-                    className="w-10 h-10 object-cover rounded-full border border-slate-100"
+                    className="w-20 h-20 object-contain rounded-full border border-slate-100 p-1"
                   />
-                  <p className="text-[10px] font-semibold text-[#0a1535] text-center leading-tight">
+
+                  <p className="text-sm font-semibold text-[#0a1535] text-center leading-tight">
                     {p.name}
                   </p>
                 </div>
@@ -492,34 +480,44 @@ export const DashBoard = (props: {}) => {
           </div>
         </div>
       </section>
-
       {/* =========================================================
           3. APPLICATION PROCESS
       ========================================================= */}
+
       <section className="bg-slate-50 py-12 px-4 sm:px-8 lg:px-16">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-lg lg:text-xl font-bold text-[#0a1535] mb-12">
             Application Process
           </h2>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-5">
             {steps.map((step, i) => (
               <div key={i} className="relative pt-8">
+                {/* Step Number */}
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 z-20">
                   <div className="relative w-16 h-16">
-                    <div className="absolute inset-0 rounded-full border-[3px] border-transparent border-t-[#0a1535] border-r-[#0a1535] rotate-45" />
-                    <div className="absolute inset-1.5 bg-white rounded-full flex items-center justify-center shadow-md">
+                    <div className="absolute inset-0 rounded-full border-[3px] border-transparent border-t-[#2563eb] border-r-[#2563eb] rotate-45" />
+
+                    <div className="absolute inset-1.5 bg-white rounded-full flex items-center justify-center shadow-md border border-blue-100">
                       <span className="text-sm font-bold text-[#0a1535]">
                         {step.num}
                       </span>
                     </div>
                   </div>
                 </div>
-                <div className="bg-white rounded-2xl pt-12 pb-4 px-4 shadow-sm border border-slate-100 hover:shadow-md transition">
+
+                {/* Main Card */}
+                <div className="bg-white rounded-2xl pt-12 pb-4 px-4 shadow-sm border border-slate-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                   <h3 className="text-center text-sm font-bold text-[#0a1535] mb-3">
                     {step.title}
                   </h3>
-                  <div className="bg-[#0a1535] rounded-xl px-3 py-4 min-h-[90px] flex items-center">
-                    <p className="text-[11px] text-white text-center leading-relaxed">
+
+                  {/* Dark Blue to Emerald Gradient Card */}
+                  <div className="relative overflow-hidden bg-gradient-to-r from-[#0a1535] via-[#0a2a4a] to-emerald-800 rounded-xl px-3 py-4 min-h-[90px] flex items-center shadow-md shadow-emerald-900/20">
+                    {/* Decorative Glow */}
+                    <div className="absolute -top-8 -right-8 w-20 h-20 bg-emerald-400/10 rounded-full blur-2xl" />
+
+                    <p className="relative z-10 text-xs text-white font-medium text-center leading-relaxed w-full">
                       {step.desc}
                     </p>
                   </div>
@@ -740,102 +738,186 @@ export const DashBoard = (props: {}) => {
       {/* =========================================================
           9. CREDIT SCORE CHECK
       ========================================================= */}
-      <section className="bg-gradient-to-r from-blue-600 to-[#0a1535] py-12 px-4 sm:px-8 lg:px-16 text-white">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0a1535] via-[#10334b] to-[#116653] py-12 px-4 sm:px-8 lg:px-16 text-white">
+        {/* Decorative Background Glows */}
+        <div className="absolute -top-24 -right-16 w-72 h-72 bg-emerald-400/10 rounded-full blur-3xl" />
+        <div className="absolute -bottom-24 -left-16 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl" />
+
+        <div className="relative max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          {/* Left Content */}
           <div>
-            <span className="text-[10px] font-bold text-blue-200 uppercase tracking-widest">
+            <span className="inline-block text-[10px] font-bold text-emerald-300 uppercase tracking-[0.2em]">
               Free Credit Score
             </span>
-            <h2 className="text-xl lg:text-2xl font-bold mt-2 mb-3">
+
+            <h2 className="text-2xl lg:text-3xl font-bold mt-3 mb-4 leading-snug">
               Check Your CIBIL Score — 100% Free
             </h2>
-            <p className="text-blue-100 text-xs mb-5 leading-relaxed">
-              Get your credit score instantly and unlock personalised tips to
-              improve it. No impact on your score.
+
+            <p className="text-slate-300 text-sm mb-6 leading-relaxed max-w-lg">
+              Get your credit score and unlock personalised tips to improve your
+              financial health. Checking your own score does not affect your
+              CIBIL score.
             </p>
-            <ul className="space-y-1.5 text-xs mb-5">
+
+            <ul className="space-y-3 text-sm mb-7">
               {[
-                "Instant score check — no signup needed",
+                "Instant score check",
                 "Personalised improvement tips",
                 "Track your score monthly",
               ].map((item, i) => (
-                <li key={i} className="flex items-center gap-2">
-                  <span className="w-4 h-4 rounded-full bg-green-400 text-[#0a1535] flex items-center justify-center text-[9px] font-bold">
+                <li key={i} className="flex items-center gap-3">
+                  <span className="w-5 h-5 shrink-0 rounded-full bg-emerald-400/15 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-xs font-bold">
                     ✓
                   </span>
-                  {item}
+                  <span className="text-slate-200">{item}</span>
                 </li>
               ))}
             </ul>
-            <button className="bg-white text-blue-700 text-sm font-bold px-5 py-2.5 rounded-lg hover:scale-105 transition shadow-lg">
-              Check Free Score →
+
+            <button className="bg-emerald-400 hover:bg-emerald-300 text-[#0a1535] text-sm font-bold px-6 py-3 rounded-xl transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-500/20">
+              Check Free Score
+              <span className="ml-2">→</span>
             </button>
           </div>
-          <div className="bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-6 text-center">
-            <p className="text-[10px] text-blue-200">Your Credit Score</p>
-            <p className="text-5xl font-bold text-white my-2">
-              <CountUp end={785} duration={1800} />
-            </p>
-            <p className="text-[11px] text-green-400 font-semibold">
-              ▲ Excellent
-            </p>
-            <div className="w-full h-1.5 bg-white/20 rounded-full mt-3 overflow-hidden">
-              <div
-                className="h-full bg-gradient-to-r from-yellow-400 via-green-400 to-green-500"
-                style={{ width: "78%" }}
-              />
-            </div>
-            <div className="flex justify-between text-[9px] text-blue-200 mt-1.5">
-              <span>300</span>
-              <span>900</span>
+
+          {/* Right Credit Score Card */}
+          <div className="relative overflow-hidden bg-white/[0.08] backdrop-blur-xl border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-black/10">
+            {/* Card Glow */}
+            <div className="absolute -top-16 -right-16 w-40 h-40 bg-emerald-400/10 rounded-full blur-3xl" />
+
+            <div className="relative">
+              <div className="flex items-center justify-between mb-6">
+                <div>
+                  <p className="text-xs text-slate-300">Your Credit Score</p>
+                  <p className="text-[10px] text-slate-400 mt-1">
+                    Score range: 300–900
+                  </p>
+                </div>
+
+                <div className="w-11 h-11 rounded-xl bg-emerald-400/10 border border-emerald-400/20 flex items-center justify-center">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="23"
+                    height="23"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="text-emerald-300"
+                  >
+                    <path d="M12 3 20 7v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4Z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </div>
+              </div>
+
+              <div className="flex items-end gap-3">
+                <p className="text-5xl sm:text-6xl font-bold tracking-tight text-white">
+                  <CountUp end={785} duration={1800} />
+                </p>
+                <span className="mb-2 text-xs font-semibold text-emerald-300 bg-emerald-400/10 border border-emerald-400/20 rounded-full px-3 py-1">
+                  Excellent
+                </span>
+              </div>
+
+              {/* Score Progress */}
+              <div className="mt-7">
+                <div className="flex justify-between text-[11px] text-slate-300 mb-2">
+                  <span>Credit score</span>
+                  <span>78%</span>
+                </div>
+
+                <div className="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-blue-400 via-teal-400 to-emerald-400"
+                    style={{ width: "78%" }}
+                  />
+                </div>
+
+                <div className="flex justify-between text-[10px] text-slate-400 mt-2">
+                  <span>300 · Poor</span>
+                  <span>900 · Excellent</span>
+                </div>
+              </div>
+
+              {/* Bottom Info */}
+              <div className="mt-7 pt-5 border-t border-white/10 flex items-center gap-3">
+                <div className="w-9 h-9 rounded-full bg-emerald-400/10 flex items-center justify-center text-emerald-300">
+                  ✓
+                </div>
+                <div>
+                  <p className="text-xs font-semibold text-white">
+                    Stay on top of your credit health
+                  </p>
+                  <p className="text-[10px] text-slate-400 mt-1">
+                    Check your score and understand your credit profile.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
-
       {/* =========================================================
           10. TAX PLANNING
       ========================================================= */}
+
       <section className="bg-white py-12 px-4 sm:px-8 lg:px-16">
         <div className="max-w-7xl mx-auto">
+          {/* Section Heading */}
           <div className="text-center mb-8">
-            <span className="text-[10px] font-bold text-blue-600 uppercase tracking-widest">
+            <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-widest">
               Tax
             </span>
+
             <h2 className="text-lg lg:text-xl font-bold text-[#0a1535] mt-1">
               Tax Planning & Filing Services
             </h2>
           </div>
+
+          {/* Tax Service Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
               {
                 icon: "📋",
                 title: "Tax Saving Options",
-                desc: "Explore 80C, 80D & other deductions to save up to ₹1.5 Lakh",
+                desc: "Explore 80C, 80D & other deductions to save up to ₹1.5 lakh.",
               },
               {
                 icon: "📄",
                 title: "ITR Filing Guide",
-                desc: "Step-by-step guide to file your income tax return",
+                desc: "Get a step-by-step guide to file your income tax return.",
               },
               {
                 icon: "🧑‍💼",
                 title: "Expert Assistance",
-                desc: "Get a CA to file your taxes hassle-free",
+                desc: "Get professional CA assistance to file your taxes hassle-free.",
               },
             ].map((t, i) => (
               <div
                 key={i}
-                className="p-5 rounded-xl border border-slate-200 hover:border-blue-400 hover:shadow-md transition"
+                className="group p-5 rounded-xl bg-gradient-to-br from-[#f0f5ff] to-[#ecfdf5] border border-[#d1deeb] shadow-sm shadow-[#0a1535]/5 hover:border-emerald-400 hover:shadow-lg hover:shadow-emerald-900/10 hover:-translate-y-1 transition-all duration-300"
               >
-                <div className="text-3xl mb-2.5">{t.icon}</div>
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-100 to-emerald-100 flex items-center justify-center text-2xl mb-3">
+                  {t.icon}
+                </div>
+
                 <h3 className="font-bold text-[#0a1535] text-sm mb-1.5">
                   {t.title}
                 </h3>
+
                 <p className="text-xs text-slate-600 leading-relaxed">
                   {t.desc}
                 </p>
-                <button className="mt-3 text-[11px] font-semibold text-blue-600">
+
+                <button
+                  type="button"
+                  className="mt-3 text-[11px] font-semibold text-emerald-700 hover:text-emerald-900 transition-colors"
+                >
                   Learn More →
                 </button>
               </div>
@@ -881,57 +963,106 @@ export const DashBoard = (props: {}) => {
         </div>
       </section>
 
-      {/* =========================================================
-          12. ABOUT US & LEADERSHIP
-      ========================================================= */}
-      <section className="bg-white py-12 px-4 sm:px-8 lg:px-16">
+      <section className="bg-white py-14 px-4 sm:px-8 lg:px-16">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center mb-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+            {/* Left Content */}
             <div>
-              <span className="text-[10px] font-bold text-blue-600 uppercase tracking-widest">
+              <span className="inline-flex items-center gap-3 text-xs font-bold text-emerald-700 uppercase tracking-[0.25em]">
+                <span className="w-10 h-[2px] bg-emerald-600"></span>
                 About Us
               </span>
-              <h2 className="text-xl lg:text-2xl font-bold text-[#0a1535] mt-2 mb-3">
+
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0a1535] mt-4 mb-5 leading-tight">
                 Making Finance Simple for Every Indian
               </h2>
-              <p className="text-slate-600 text-xs leading-relaxed mb-4">
-                Founded in 2020, KeshvaCredit is on a mission to democratise access
+
+              <p className="text-slate-600 text-base sm:text-lg leading-8 mb-7">
+                Founded in 2020, BheemLoan is on a mission to democratise access
                 to financial products across India. We connect millions of
                 borrowers with trusted lenders through our technology-driven
                 marketplace.
               </p>
-              <div className="grid grid-cols-3 gap-3">
+
+              {/* Compact Stats Cards */}
+              <div className="grid grid-cols-3 gap-2 sm:gap-3">
                 {[
-                  { end: 5, suffix: "+", l: "Years" },
-                  { end: 50, suffix: "K+", l: "Customers" },
-                  { end: 38, suffix: "+", l: "Partners" },
-                ].map((s, i) => (
+                  { end: 5, suffix: "+", label: "Years", icon: "📅" },
+                  { end: 50, suffix: "K+", label: "Customers", icon: "👥" },
+                  { end: 38, suffix: "+", label: "Partners", icon: "🤝" },
+                ].map((item, i) => (
                   <div
                     key={i}
-                    className="text-center p-2.5 bg-slate-50 rounded-lg"
+                    className="flex flex-col items-center justify-center text-center p-2 sm:p-3 bg-gradient-to-br from-[#0a1535] via-[#0a2a4a] to-emerald-800 rounded-xl border border-emerald-500/30 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 min-h-[115px] sm:min-h-[145px]"
                   >
-                    <p className="text-base font-bold text-[#0a1535]">
-                      <CountUp end={s.end} suffix={s.suffix} duration={1800} />
+                    {/* Icon */}
+                    <div className="w-8 h-8 sm:w-11 sm:h-11 rounded-full bg-white/15 border border-emerald-300/30 flex items-center justify-center text-lg sm:text-2xl mb-2">
+                      {item.icon}
+                    </div>
+
+                    {/* Animated Number */}
+                    <p className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white">
+                      <CountUp
+                        end={item.end}
+                        suffix={item.suffix}
+                        duration={1800}
+                      />
                     </p>
-                    <p className="text-[10px] text-slate-500">{s.l}</p>
+
+                    {/* Label */}
+                    <p className="text-[10px] sm:text-sm text-emerald-100 mt-1 font-medium">
+                      {item.label}
+                    </p>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="rounded-xl overflow-hidden">
-              <img
-                src="https://picsum.photos/seed/office/800/500"
-                alt="Office"
-                className="w-full h-[220px] object-cover"
-              />
+            {/* Right Image Card */}
+            <div className="w-full max-w-[580px] mx-auto lg:max-w-none">
+              <div className="relative h-[320px] sm:h-[400px] lg:h-[460px] rounded-2xl overflow-hidden shadow-xl group">
+                <img
+                  src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85"
+                  alt="Modern BheemLoan office"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+
+                {/* Image Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#071735]/85 via-transparent to-transparent"></div>
+
+                {/* Branding */}
+                <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6">
+                  <div className="inline-flex items-center gap-2 sm:gap-3 mb-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#0a1535] to-emerald-700 text-white flex items-center justify-center text-xl font-extrabold shadow-lg border border-emerald-300/30">
+                      B
+                    </div>
+
+                    <div>
+                      <h3 className="text-white text-xl sm:text-2xl font-extrabold">
+                        BheemLoan
+                      </h3>
+                      <p className="text-emerald-100 text-xs">
+                        Your Finance. Our Priority.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="border-l-[3px] border-emerald-400 pl-3">
+                    <p className="text-white text-base sm:text-lg font-bold leading-snug">
+                      Better Loans.
+                      <br />
+                      Brighter Futures.
+                    </p>
+
+                    <p className="text-slate-200 text-xs mt-1.5 leading-relaxed">
+                      Your trusted partner for financial solutions across India.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
-
-      {/* =========================================================
-          13. TESTIMONIALS
-      ========================================================= */}
       <section className="bg-slate-50 py-12 px-4 sm:px-8 lg:px-16">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-8">

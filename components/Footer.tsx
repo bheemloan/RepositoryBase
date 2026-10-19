@@ -21,11 +21,11 @@ const loanTypes = [
 const resources = [
   { name: "Privacy Policy", href: "/Privacy-Policy" },
   { name: "Terms & Conditions", href: "/terms" },
-  { name: "Keshva Score", href: "/Keshva-score" },
-  { name: "Keshva Calculator", href: "/calculators" },
+  { name: "BheemLoan Score", href: "/BheemLoan-score" },
+  { name: "BheemLoan Calculator", href: "/calculators" },
   { name: "Quick Loans", href: "/quick-loans" },
-  { name: "Keshva Games", href: "/games" },
-  { name: "Keshva Card", href: "/card" },
+  { name: "BheemLoan Games", href: "/games" },
+  { name: "BheemLoan Card", href: "/card" },
   { name: "Gold Rate Today", href: "/gold-rate" },
   { name: "Our Business Partners", href: "/partners" },
   { name: "Statutory Disclosure", href: "/statutory-disclosure" },
@@ -36,7 +36,7 @@ const company = [
   { name: "About Us", href: "/about" },
   { name: "Contact Us", href: "/Contact" },
   { name: "Features", href: "/features" },
-  { name: "KeshvaCredit App", href: "/app" },
+  { name: "BheemLoan App", href: "/app" },
   { name: "Testimonials", href: "/testimonials" },
   { name: "Blog", href: "/blog" },
   { name: "Sitemap", href: "/sitemap" },
@@ -46,66 +46,75 @@ const company = [
 ];
 
 const socials = [
-  { label: "X", href: "https://twitter.com/KeshvaCredit", title: "Twitter" },
+  { label: "X", href: "https://twitter.com/BheemLoan", title: "Twitter" },
   {
     label: "in",
-    href: "https://linkedin.com/company/KeshvaCredit",
+    href: "https://linkedin.com/company/BheemLoan",
     title: "LinkedIn",
   },
-  { label: "f", href: "https://facebook.com/KeshvaCredit", title: "Facebook" },
-  { label: "ig", href: "https://instagram.com/KeshvaCredit", title: "Instagram" },
-  { label: "yt", href: "https://youtube.com/@KeshvaCredit", title: "YouTube" },
+  { label: "f", href: "https://facebook.com/BheemLoan", title: "Facebook" },
+  { label: "ig", href: "https://instagram.com/BheemLoan", title: "Instagram" },
+  { label: "yt", href: "https://youtube.com/@BheemLoan", title: "YouTube" },
 ];
 
 export default function Footer() {
   const pathname = usePathname();
 
   return (
-    <footer className="bg-[#020d20] text-gray-300 pt-12 pb-6 border-t border-gray-800 text-sm">
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+    <footer className="relative overflow-hidden bg-gradient-to-br from-[#0a1535] via-[#0a2a4a] to-emerald-950 text-slate-300 pt-12 pb-6 border-t border-white/10 text-sm">
+      {/* Decorative Background Glows */}
+      <div className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-emerald-400/[0.07] blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-blue-400/[0.07] blur-3xl" />
+
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-7">
         {/* ============ Column 1: Brand Info & Socials ============ */}
         <div className="space-y-4">
-          <Link href="/" className="inline-block text-2xl font-bold">
-            <span className="text-white">Keshva</span>
-            <span className="text-sky-400">Loan</span>
+          <Link
+            href="/"
+            className="inline-block text-2xl font-bold tracking-wide"
+          >
+            <span className="text-white">Bheem</span>
+            <span className="text-emerald-300">Loan</span>
           </Link>
-          <p className="text-xs text-gray-400 leading-relaxed">
-            With the highest loan approval rate in the industry, KeshvaCredit
-            offers a solution to each of your financial nuance at your
-            fingertip.
+
+          <p className="text-xs text-slate-300/80 leading-relaxed">
+            With the highest loan approval rate in the industry, BheemLoan
+            offers a solution to each of your financial nuances at your
+            fingertips.
           </p>
 
           {/* Social Icons */}
-          <div className="flex gap-2">
-            {socials.map((s, idx) => (
+          <div className="flex flex-wrap gap-2">
+            {socials.map((s) => (
               <a
-                key={idx}
+                key={s.title}
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.title}
                 title={s.title}
-                className="w-7 h-7 bg-white text-black font-bold flex items-center justify-center rounded text-xs cursor-pointer hover:bg-sky-400 hover:text-white transition-colors"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.08] text-xs font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300/50 hover:bg-emerald-400/15 hover:text-emerald-300"
               >
                 {s.label}
               </a>
             ))}
           </div>
 
-          {/* Badges */}
-          <div className="flex gap-2 pt-2 flex-wrap">
+          {/* Trust Badges */}
+          <div className="flex flex-wrap gap-2 pt-2">
             {["100% SECURE", "TRUSTED BY MILLIONS", "AICPA SOC"].map(
               (badge) => (
                 <div
                   key={badge}
-                  className="bg-white text-black px-2 py-1 text-[10px] rounded font-bold text-center"
+                  className="rounded-md border border-white/15 bg-white/[0.08] px-2 py-1 text-center text-[9px] font-bold text-emerald-200"
                 >
                   {badge}
                 </div>
               ),
             )}
           </div>
-          <p className="text-[11px] text-gray-500">
+
+          <p className="text-[11px] text-slate-400">
             An ISO 27001:2022 certified company.
           </p>
         </div>
@@ -125,62 +134,73 @@ export default function Footer() {
 
         {/* ============ Column 5: Address & Widgets ============ */}
         <div className="space-y-4">
-          <h3 className="text-white font-semibold text-base mb-1 border-b-2 border-sky-500 inline-block pb-1">
-            Address
-          </h3>
-          <p className="text-xs text-gray-400 leading-relaxed">
+          <FooterHeading title="Address" />
+
+          <p className="text-xs text-slate-300/80 leading-relaxed">
             No: 1187, Bhagwati, 5th main, 21st Cross Rd, 7th Sector, HSR Layout,
             Bengaluru, Karnataka 560102
           </p>
 
           <div>
-            <h4 className="text-white font-semibold text-xs">Reach Us</h4>
+            <h4 className="mb-1 text-xs font-semibold text-white">Reach Us</h4>
             <a
-              href="mailto:info@KeshvaCredit.com"
-              className="text-xs text-sky-400 hover:underline"
+              href="mailto:info@BheemLoan.com"
+              className="break-all text-xs text-emerald-300 transition-colors hover:text-emerald-200 hover:underline"
             >
-              info@KeshvaCredit.com
+              info@BheemLoan.com
             </a>
           </div>
 
           {/* Side Banner Cards */}
-          <div className="space-y-2 pt-2">
+          <div className="space-y-3 pt-2">
             <Link
               href="/credit-score"
-              className="bg-white text-black p-2 rounded-lg flex items-center justify-between cursor-pointer hover:opacity-90 transition"
+              className="group flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-white/[0.08] p-3 transition-all duration-300 hover:border-emerald-300/40 hover:bg-emerald-400/10"
             >
-              <span className="text-[11px] font-bold uppercase">
-                Check Your{" "}
-                <span className="text-sky-600">Free Credit Score</span>
+              <span className="text-[10px] font-bold uppercase leading-relaxed text-white">
+                Check Your
+                <span className="block text-emerald-300">
+                  Free Credit Score
+                </span>
               </span>
-              <div className="w-8 h-4 bg-gradient-to-r from-red-500 via-yellow-400 to-green-500 rounded-t-full" />
+
+              <div className="h-4 w-8 shrink-0 rounded-t-full bg-gradient-to-r from-red-500 via-yellow-400 to-emerald-400" />
             </Link>
 
             <Link
               href="/gold-rate"
-              className="bg-white text-black p-2 rounded-lg flex items-center justify-between cursor-pointer hover:opacity-90 transition"
+              className="group flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-white/[0.08] p-3 transition-all duration-300 hover:border-emerald-300/40 hover:bg-emerald-400/10"
             >
-              <span className="text-xs font-bold uppercase text-gray-800">
+              <span className="text-xs font-bold uppercase text-white transition-colors group-hover:text-emerald-300">
                 Gold Rate Today
               </span>
-              <span className="text-lg">🪙</span>
+              <span className="text-xl">🪙</span>
             </Link>
           </div>
         </div>
       </div>
 
       {/* ============ Bottom Copyright Strip ============ */}
-      <div className="mt-12 pt-4 border-t border-gray-800/80 text-center text-xs text-gray-500">
-        CIN No: U74300KA2019PTC127853 | © {new Date().getFullYear()} KeshvaCredit
-        Services Pvt. Ltd. All Rights Reserved.
+      <div className="relative mt-12 border-t border-white/10 px-4 pt-5 text-center text-[10px] leading-relaxed text-slate-400 sm:text-xs">
+        <p>
+          CIN No: U74300KA2019PTC127853 | © {new Date().getFullYear()} BheemLoan
+          Services Pvt. Ltd. All Rights Reserved.
+        </p>
       </div>
     </footer>
   );
 }
 
-/* ============================================================
-   REUSABLE FOOTER COLUMN
-============================================================ */
+/* ============ REUSABLE FOOTER HEADING ============ */
+function FooterHeading({ title }: { title: string }) {
+  return (
+    <h3 className="mb-3 inline-block border-b-2 border-emerald-400/80 pb-1 text-base font-semibold text-white">
+      {title}
+    </h3>
+  );
+}
+
+/* ============ REUSABLE FOOTER COLUMN ============ */
 function FooterColumn({
   title,
   items,
@@ -192,18 +212,19 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h3 className="text-white font-semibold text-base mb-3 border-b-2 border-sky-500 inline-block pb-1">
-        {title}
-      </h3>
-      <ul className="space-y-2 text-xs text-gray-400">
+      <FooterHeading title={title} />
+
+      <ul className="space-y-2.5 text-xs text-slate-300/80">
         {items.map((item) => {
           const isActive = pathname === item.href;
+
           return (
             <li key={item.name}>
               <Link
                 href={item.href}
-                className={`hover:text-sky-400 transition-colors ${
-                  isActive ? "text-sky-400 font-semibold" : ""
+                aria-current={isActive ? "page" : undefined}
+                className={`inline-block transition-colors duration-200 hover:translate-x-0.5 hover:text-emerald-300 ${
+                  isActive ? "font-semibold text-emerald-300" : ""
                 }`}
               >
                 {item.name}
