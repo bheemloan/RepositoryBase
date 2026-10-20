@@ -3,16 +3,16 @@ import Image from "next/image";
 
 export default function AboutPage() {
   return (
-    <div className="bg-white text-slate-800 font-sans">
+    <main className="relative min-h-screen overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-sky-50 font-sans text-slate-800">
       {/* Breadcrumb & Header Section */}
-      <section className="max-w-6xl mx-auto px-6 pt-8 pb-4">
-        <h1 className="text-3xl font-bold text-slate-900 border-b pb-2 mb-6">
+      <section className="max-w-6xl mx-auto px-6 pt-10 pb-6">
+        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 border-b border-emerald-200 pb-3 mb-6">
           About Us
         </h1>
 
-        <div className="space-y-4 text-sm text-slate-600 leading-relaxed">
+        <div className="space-y-4 text-sm md:text-base text-slate-700 leading-relaxed">
           <p>
-            <span className="font-bold text-slate-900">BheemLoan</span> is a
+            <span className="font-bold text-[#083b32]">BheemLoan</span> is a
             Digital Fintech Marketplace facilitating loan services for all
             eligible age groups. We make way for quick loan approvals and are
             recognised with one of the highest approval rates in the industry!
@@ -27,10 +27,12 @@ export default function AboutPage() {
       </section>
 
       {/* Our Mission & Services */}
-      <section className="max-w-6xl mx-auto px-6 py-6 space-y-6">
+      <section className="max-w-6xl mx-auto px-6 py-6 space-y-8">
         <div>
-          <h2 className="text-xl font-bold text-slate-900 mb-2">Our Mission</h2>
-          <p className="text-sm italic text-slate-700 bg-slate-50 p-4 border-l-4 border-sky-500 rounded-r-md">
+          <h2 className="text-xl md:text-2xl font-bold text-slate-900 mb-3">
+            Our Mission
+          </h2>
+          <p className="text-sm md:text-base italic text-emerald-950 bg-emerald-100/70 border-l-4 border-[#044238] p-5 rounded-r-xl shadow-sm">
             &ldquo;Facilitate swift and hassle-free loan approvals, empowering
             individuals and businesses to achieve their financial goals; one
             approval at a time.&rdquo;
@@ -38,10 +40,10 @@ export default function AboutPage() {
         </div>
 
         <div>
-          <h2 className="text-xl font-bold text-slate-900 mb-2">
+          <h2 className="text-xl md:text-2xl font-bold text-slate-900 mb-3">
             Our Services In Line (What We Do!)
           </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
+          <p className="text-sm md:text-base text-slate-700 leading-relaxed">
             BheemLoan is a Digital Fintech Marketplace. Our range of loan
             services caters to various financial purposes, such as medical
             expenses, education, travel, debt consolidation, or starting/growing
@@ -50,121 +52,122 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Promotional Callout Banner */}
-      <div className="max-w-6xl mx-auto px-6 my-6">
-        <div className="bg-[#031530] text-white p-6 rounded-xl flex flex-col md:flex-row items-center justify-between gap-4 shadow-md">
+      {/* Promotional Callout Banner (GRADIENT CARD) */}
+      <div className="max-w-6xl mx-auto px-6 my-8">
+        <div className="bg-gradient-to-r from-[#06152e] via-[#082238] to-[#044238] text-white p-6 md:p-8 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl border border-emerald-500/20">
           <div>
-            <h3 className="text-xl font-bold">
+            <h3 className="text-xl md:text-2xl font-bold">
               Get Instant Loan Online Up to{" "}
-              <span className="text-yellow-400">₹50 Lakhs</span>
+              <span className="text-emerald-300">₹50 Lakhs</span>
             </h3>
-            <p className="text-xs text-gray-300 mt-1 flex gap-4">
-              <span>✔ 100% Digital</span>
-              <span>✔ Fast Approval</span>
-              <span>✔ Flexible</span>
+            <p className="text-xs md:text-sm text-emerald-100 mt-2 flex flex-wrap gap-4 font-medium">
+              <span className="text-emerald-300">✔ 100% Digital</span>
+              <span className="text-emerald-300">✔ Fast Approval</span>
+              <span className="text-emerald-300">✔ Flexible</span>
             </p>
           </div>
           <Link
             href="/apply"
-            className="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-6 py-2.5 rounded-lg text-sm transition-all"
+            className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-7 py-3 rounded-xl text-sm transition-all shadow-md active:scale-95"
           >
             Apply Now
           </Link>
         </div>
       </div>
 
-      {/* Key Numbers / Stats Section */}
+      {/* Key Numbers / Stats Section (LIGHT CARDS) */}
       <section className="max-w-6xl mx-auto px-6 py-6">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4 text-center">
-          <div className="p-4 border rounded-xl bg-slate-50">
-            <p className="text-xs text-gray-500">In the market</p>
-            <p className="text-lg font-bold text-slate-900">since 2019</p>
-          </div>
-          <div className="p-4 border rounded-xl bg-slate-50">
-            <p className="text-xs text-gray-500">Daily Active Users</p>
-            <p className="text-lg font-bold text-slate-900">2 Million+</p>
-          </div>
-          <div className="p-4 border rounded-xl bg-slate-50">
-            <p className="text-xs text-gray-500">Daily Applications</p>
-            <p className="text-lg font-bold text-slate-900">17M+ Growing</p>
-          </div>
-          <div className="p-4 border rounded-xl bg-slate-50">
-            <p className="text-xs text-gray-500">Loan Approvals</p>
-            <p className="text-lg font-bold text-slate-900">1 Billion Soft</p>
-          </div>
-          <div className="p-4 border rounded-xl bg-slate-50 col-span-2 md:col-span-1">
-            <p className="text-xs text-gray-500">Approval Rate</p>
-            <p className="text-lg font-bold text-slate-900">80% Rate</p>
-          </div>
+          {[
+            { label: "In the market", val: "since 2019" },
+            { label: "Daily Active Users", val: "2 Million+" },
+            { label: "Daily Applications", val: "17M+ Growing" },
+            { label: "Loan Approvals", val: "1 Billion Soft" },
+            { label: "Approval Rate", val: "80% Rate", colSpan: true },
+          ].map((item, i) => (
+            <div
+              key={i}
+              className={`p-4 rounded-xl bg-white/80 backdrop-blur border border-emerald-100 shadow-sm ${
+                item.colSpan ? "col-span-2 md:col-span-1" : ""
+              }`}
+            >
+              <p className="text-xs text-slate-500">{item.label}</p>
+              <p className="text-lg md:text-xl font-bold text-[#06152e] mt-1">
+                {item.val}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* Features Cards */}
+      {/* Features Cards (LIGHT CARDS WITH GRADIENT HOVER & ACCENT) */}
       <section className="max-w-6xl mx-auto px-6 py-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4">
-          <div className="border-2 border-slate-900 rounded-xl p-4 text-center space-y-2">
-            <h4 className="font-bold text-sm">Instant Cash Loan</h4>
-            <p className="text-[11px] text-gray-500">
-              Access up to ₹15 Lakh in a flash to meet your needs.
-            </p>
-          </div>
-          <div className="border-2 border-slate-900 rounded-xl p-4 text-center space-y-2">
-            <h4 className="font-bold text-sm">Affordable Interest</h4>
-            <p className="text-[11px] text-gray-500">
-              Enjoy pocket-friendly interest rates starting at 11.99% p.a.
-            </p>
-          </div>
-          <div className="border-2 border-slate-900 rounded-xl p-4 text-center space-y-2">
-            <h4 className="font-bold text-sm">High Approval Rate</h4>
-            <p className="text-[11px] text-gray-500">
-              Streamlined process ensuring rapid approval rates.
-            </p>
-          </div>
-          <div className="border-2 border-slate-900 rounded-xl p-4 text-center space-y-2">
-            <h4 className="font-bold text-sm">Flexible Repayment</h4>
-            <p className="text-[11px] text-gray-500">
-              Plans designed to align seamlessly with your capabilities.
-            </p>
-          </div>
-          <div className="border-2 border-slate-900 rounded-xl p-4 text-center space-y-2">
-            <h4 className="font-bold text-sm">Safe and Secure</h4>
-            <p className="text-[11px] text-gray-500">
-              Your financial data is treated with utmost confidentiality.
-            </p>
-          </div>
+          {[
+            {
+              title: "Instant Cash Loan",
+              desc: "Access up to ₹15 Lakh in a flash to meet your needs.",
+            },
+            {
+              title: "Affordable Interest",
+              desc: "Enjoy pocket-friendly interest rates starting at 11.99% p.a.",
+            },
+            {
+              title: "High Approval Rate",
+              desc: "Streamlined process ensuring rapid approval rates.",
+            },
+            {
+              title: "Flexible Repayment",
+              desc: "Plans designed to align seamlessly with your capabilities.",
+            },
+            {
+              title: "Safe and Secure",
+              desc: "Your financial data is treated with utmost confidentiality.",
+            },
+          ].map((feature, i) => (
+            <div
+              key={i}
+              className="bg-white/80 backdrop-blur rounded-xl p-4 text-center space-y-2 border border-emerald-100 shadow-sm hover:border-[#044238] transition-all hover:shadow-md"
+            >
+              <h4 className="font-bold text-sm text-[#06152e]">
+                {feature.title}
+              </h4>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {feature.desc}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* App Download Banner with Online Images */}
+      {/* App Download Banner (GRADIENT CARD) */}
       <section className="max-w-6xl mx-auto px-6 my-10">
-        <div className="bg-[#031530] text-white rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden relative">
+        <div className="bg-gradient-to-r from-[#06152e] via-[#082238] to-[#044238] text-white rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl border border-emerald-500/20">
           <div className="space-y-3 z-10">
-            <h2 className="text-2xl font-bold">
+            <h2 className="text-2xl md:text-3xl font-bold">
               Download the BheemLoan App Now!
             </h2>
-            <p className="text-xs text-gray-300">
+            <p className="text-xs md:text-sm text-emerald-100">
               One solution to each of your financial needs at your fingertip.
             </p>
             <div className="flex gap-3 pt-2">
-              <button className="bg-white text-slate-900 px-4 py-2 rounded-lg text-xs font-bold hover:bg-sky-400 transition-colors">
+              <button className="bg-emerald-500 text-slate-950 px-4 py-2 rounded-lg text-xs font-bold hover:bg-emerald-400 transition-colors">
                 Google Play
               </button>
-              <button className="bg-white text-slate-900 px-4 py-2 rounded-lg text-xs font-bold hover:bg-sky-400 transition-colors">
+              <button className="bg-emerald-500 text-slate-950 px-4 py-2 rounded-lg text-xs font-bold hover:bg-emerald-400 transition-colors">
                 App Store
               </button>
             </div>
           </div>
 
           <div className="flex items-center gap-6 z-10">
-            {/* Online App Feature Graphic */}
             <img
               src="https://images.unsplash.com/photo-1556742049-0a670f4a4591?w=400&auto=format&fit=crop&q=80"
               alt="BheemLoan App"
               className="w-48 h-32 object-cover rounded-xl border border-white/20 shadow-lg hidden sm:block"
             />
 
-            {/* Online QR Code Image */}
-            <div className="bg-white text-slate-900 p-3 rounded-xl text-center">
+            <div className="bg-white text-slate-900 p-3 rounded-xl text-center shadow-md">
               <p className="text-xs font-bold mb-1">Scan to Download</p>
               <img
                 src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://BheemLoan.com"
@@ -176,9 +179,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* FAQ Section */}
+      {/* FAQ Section (LIGHT CARDS) */}
       <section className="max-w-6xl mx-auto px-6 pb-16 space-y-3">
-        <h2 className="text-xl font-bold text-slate-900 mb-4">
+        <h2 className="text-xl md:text-2xl font-bold text-slate-900 mb-4">
           Frequently Asked Questions
         </h2>
         {[
@@ -189,15 +192,15 @@ export default function AboutPage() {
         ].map((faq, index) => (
           <details
             key={index}
-            className="border rounded-lg bg-slate-50 p-3 group cursor-pointer"
+            className="bg-white/80 backdrop-blur rounded-xl p-4 group cursor-pointer border border-emerald-100 shadow-sm hover:border-emerald-300 transition-all"
           >
-            <summary className="text-sm font-semibold text-slate-800 flex justify-between items-center">
+            <summary className="text-sm md:text-base font-semibold flex justify-between items-center text-slate-800">
               {faq}
-              <span className="group-open:rotate-180 transition-transform">
+              <span className="text-[#044238] group-open:rotate-180 transition-transform">
                 ▼
               </span>
             </summary>
-            <p className="text-xs text-gray-600 mt-2 pt-2 border-t">
+            <p className="text-xs md:text-sm text-slate-600 mt-3 pt-3 border-t border-emerald-100 leading-relaxed">
               BheemLoan offers flexible limits from ₹10,000 up to ₹50 Lakhs
               depending on eligibility, income, and credit score with 100%
               digital verification.
@@ -205,6 +208,6 @@ export default function AboutPage() {
           </details>
         ))}
       </section>
-    </div>
+    </main>
   );
 }
