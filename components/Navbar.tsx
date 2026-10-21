@@ -8,13 +8,18 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProductOpen, setIsProductOpen] = useState(false);
 
+  // Auth & Profile State (Demo purposes)
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
+
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false);
     setIsProductOpen(false);
+    setIsProfileOpen(false);
   };
 
   const navLinkClass =
-    "whitespace-nowrap transition-colors duration-200 hover:text-emerald-300";
+    "whitespace-nowrap transition-colors duration-200 hover:text-emerald-300 cursor-pointer";
 
   const productLinkClass =
     "block px-4 py-2.5 text-sm text-slate-200 transition-colors hover:bg-emerald-400/10 hover:text-emerald-300";
@@ -33,7 +38,7 @@ export default function Navbar() {
             <span className="text-emerald-300">Loan</span>
           </Link>
 
-          {/* Desktop Navigation - Hidden below 768px */}
+          {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-7 text-sm font-medium">
             <Link href="/" className={navLinkClass}>
               Home
@@ -103,7 +108,7 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Desktop Action Buttons */}
+          {/* Desktop Action Buttons + Login / Logout / Profile */}
           <div className="hidden md:flex shrink-0 items-center gap-2 lg:gap-3">
             <Link
               href="/credit-score"
@@ -134,15 +139,62 @@ export default function Navbar() {
               </svg>
               <span className="whitespace-nowrap">Download App</span>
             </button>
+
+            {/* ================= LOGIN / PROFILE / LOGOUT SECTION ================= */}
+            {isLoggedIn ? (
+              /* Profile Icon & Dropdown */
+              <div className="relative group py-2">
+                <button
+                  type="button"
+                  className="flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-400/10 p-1.5 pl-2.5 text-xs font-semibold hover:border-emerald-300 transition-all"
+                >
+                  <span className="max-w-[80px] truncate text-emerald-200">
+                    Rahul M.
+                  </span>
+                  <div className="w-7 h-7 rounded-full bg-emerald-500 text-[#0a1535] flex items-center justify-center font-bold text-xs shadow">
+                    R
+                  </div>
+                </button>
+
+                {/* Profile Dropdown */}
+                <div className="absolute right-0 top-full z-50 hidden w-48 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#0a1535] via-[#0a2a4a] to-emerald-900 py-2 shadow-2xl group-hover:block">
+                  <div className="px-4 py-2 border-b border-white/10">
+                    <p className="text-xs font-bold text-white">Rahul Mehta</p>
+                    <p className="text-[10px] text-slate-300">
+                      rahul@example.com
+                    </p>
+                  </div>
+                  <Link
+                    href="/profile"
+                    className="block px-4 py-2 text-xs text-slate-200 hover:bg-emerald-400/10 hover:text-emerald-300"
+                  >
+                    Profile Settings
+                  </Link>
+                  <button
+                    onClick={() => setIsLoggedIn(false)}
+                    className="w-full text-left px-4 py-2 text-xs text-red-300 hover:bg-red-500/10 transition-colors"
+                  >
+                    Logout
+                  </button>
+                </div>
+              </div>
+            ) : (
+              /* Login Button */
+              <button
+                onClick={() => setIsLoggedIn(true)}
+                className="bg-emerald-400 hover:bg-emerald-300 text-[#0a1535] text-xs lg:text-sm font-bold px-4 py-2 rounded-lg transition-all shadow-md hover:scale-105"
+              >
+                Login
+              </button>
+            )}
           </div>
 
-          {/* Mobile Hamburger - Only below 768px */}
+          {/* Mobile Hamburger */}
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-            className="md:hidden rounded-lg border border-white/15 p-2 text-white transition-colors hover:bg-emerald-400/10 focus:outline-none focus:ring-2 focus:ring-emerald-300"
+            className="md:hidden rounded-lg border border-white/15 p-2 text-white transition-colors hover:bg-emerald-400/10 focus:outline-none"
             aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isMobileMenuOpen}
           >
             <svg
               className="h-6 w-6"
@@ -169,7 +221,7 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Mobile Navigation - Only below 768px */}
+        {/* Mobile Navigation Drawer */}
         {isMobileMenuOpen && (
           <div className="md:hidden border-t border-white/10 pb-5 pt-4">
             <div className="flex flex-col gap-4 px-2 text-sm font-medium">
@@ -191,7 +243,6 @@ export default function Navbar() {
                   type="button"
                   onClick={() => setIsProductOpen((prev) => !prev)}
                   className={`flex w-full items-center justify-between py-1 text-left ${navLinkClass}`}
-                  aria-expanded={isProductOpen}
                 >
                   Product
                   <svg
@@ -256,7 +307,6 @@ export default function Navbar() {
                 Smart Link
               </Link>
 
-              {/* Mobile Blog Sheet Integration */}
               <div onClick={closeMobileMenu} className="w-fit">
                 <BlogSheet className={navLinkClass} />
               </div>
@@ -270,36 +320,53 @@ export default function Navbar() {
               </Link>
             </div>
 
-            {/* Mobile Action Buttons */}
+            {/* Mobile Action Buttons & Mobile Auth */}
             <div className="mt-5 flex flex-col gap-3 border-t border-white/10 px-2 pt-4">
+              {isLoggedIn ? (
+                <div className="space-y-2">
+                  <div className="p-3 rounded-lg bg-emerald-400/10 border border-emerald-400/30 flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-full bg-emerald-400 text-[#0a1535] flex items-center justify-center font-bold text-sm">
+                      R
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-white">
+                        Rahul Mehta
+                      </p>
+                      <p className="text-[10px] text-slate-300">
+                        rahul@example.com
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => {
+                      setIsLoggedIn(false);
+                      closeMobileMenu();
+                    }}
+                    className="w-full py-2.5 rounded-lg bg-red-500/20 text-red-300 text-xs font-semibold border border-red-500/30"
+                  >
+                    Logout
+                  </button>
+                </div>
+              ) : (
+                <button
+                  onClick={() => {
+                    setIsLoggedIn(true);
+                    closeMobileMenu();
+                  }}
+                  className="w-full bg-emerald-400 hover:bg-emerald-300 text-[#0a1535] text-sm font-bold py-3 rounded-lg transition-all"
+                >
+                  Login / Register
+                </button>
+              )}
+
               <Link
                 href="/credit-score"
                 onClick={closeMobileMenu}
-                className="flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/[0.08] px-3 py-3 text-xs font-bold transition-all hover:bg-emerald-400/10"
+                className="flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/[0.08] px-3 py-3 text-xs font-bold transition-all hover:bg-emerald-400/10 mt-2"
               >
                 <div className="h-3 w-6 rounded-t-full bg-gradient-to-r from-red-500 via-yellow-400 to-emerald-400" />
                 <span>FREE CREDIT SCORE</span>
               </Link>
-
-              <button
-                type="button"
-                className="flex items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/[0.06] px-3 py-3 text-sm font-medium transition-all hover:border-emerald-300/60 hover:bg-emerald-400/10"
-              >
-                <svg
-                  className="h-5 w-5 text-emerald-300"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M12 18l-6-6h4V4h4v8h4l-6 6zM4 20h16"
-                  />
-                </svg>
-                <span>Download App</span>
-              </button>
             </div>
           </div>
         )}
