@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { BlogSheet } from "../components/BlogSheet/BlogSheet";
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -94,9 +95,8 @@ export default function Navbar() {
               Smart Link
             </Link>
 
-            <Link href="/blog" className={navLinkClass}>
-              Blog
-            </Link>
+            {/* Blog Sheet Integration */}
+            <BlogSheet className={navLinkClass} />
 
             <Link href="/Contact" className={navLinkClass}>
               Contact Us
@@ -256,13 +256,10 @@ export default function Navbar() {
                 Smart Link
               </Link>
 
-              <Link
-                href="/blog"
-                onClick={closeMobileMenu}
-                className={navLinkClass}
-              >
-                Blog
-              </Link>
+              {/* Mobile Blog Sheet Integration */}
+              <div onClick={closeMobileMenu} className="w-fit">
+                <BlogSheet className={navLinkClass} />
+              </div>
 
               <Link
                 href="/Contact"
