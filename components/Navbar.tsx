@@ -3,11 +3,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import { BlogSheet } from "../components/BlogSheet/BlogSheet";
+import { useOtpModal } from "@/context/OtpModalContext";
+
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProductOpen, setIsProductOpen] = useState(false);
+  const { openOtpModal } = useOtpModal(); // 👈 OTP Modal Hook
 
-  // Auth & Profile State (Demo purposes)
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
 
@@ -178,9 +180,10 @@ export default function Navbar() {
                 </div>
               </div>
             ) : (
-              /* Login Button */
+              /* Desktop Login Button connected to Global OTP Modal */
               <button
-                onClick={() => setIsLoggedIn(true)}
+                type="button"
+                onClick={openOtpModal} // 👈 Click hone par OTP Popup khulega
                 className="bg-emerald-400 hover:bg-emerald-300 text-[#0a1535] text-xs lg:text-sm font-bold px-4 py-2 rounded-lg transition-all shadow-md hover:scale-105"
               >
                 Login
@@ -347,9 +350,11 @@ export default function Navbar() {
                   </button>
                 </div>
               ) : (
+                /* Mobile Login Button connected to Global OTP Modal */
                 <button
+                  type="button"
                   onClick={() => {
-                    setIsLoggedIn(true);
+                    openOtpModal(); // 👈 Mobile me click hone par OTP Popup khulega
                     closeMobileMenu();
                   }}
                   className="w-full bg-emerald-400 hover:bg-emerald-300 text-[#0a1535] text-sm font-bold py-3 rounded-lg transition-all"
