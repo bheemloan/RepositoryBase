@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { BlogSheet } from "../components/BlogSheet/BlogSheet";
-
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProductOpen, setIsProductOpen] = useState(false);
@@ -96,7 +95,7 @@ export default function Navbar() {
               </div>
             </div>
 
-            <Link href="/#" className={navLinkClass}>
+            <Link href="/SmartLink" className={navLinkClass}>
               Smart Link
             </Link>
 

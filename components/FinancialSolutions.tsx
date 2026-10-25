@@ -3,7 +3,6 @@
 import Link from "next/link";
 
 export const FinancialSolutions = () => {
-  /* ============ SECTION 1: OUR PRODUCTS ============ */
   const products = [
     {
       icon: "👤",

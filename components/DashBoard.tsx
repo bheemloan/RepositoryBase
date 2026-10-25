@@ -5,6 +5,7 @@ import { CalculatorModal, CalculatorType } from "./CalculatorModal";
 import { FinancialSolutions } from "./FinancialSolutions";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import loanAnimation from "../public/animations/loan-animation";
+import { useModal } from "@/context/ModalContext";
 /* ============ COUNT UP COMPONENT ============ */
 const CountUp = ({
   end,
@@ -83,7 +84,7 @@ const CountUp = ({
 
 export const DashBoard = (props: {}) => {
   /* ============ HERO CAROUSEL STATE ============ */
-
+  const { openModal } = useModal();
   const slides = useMemo(
     () => [
       {
@@ -401,7 +402,10 @@ export const DashBoard = (props: {}) => {
             </ul>
 
             <div className="flex flex-wrap gap-3 pt-2">
-              <button className="bg-gradient-to-r from-[#0a1535] to-emerald-700 hover:from-[#0a2a4a] hover:to-emerald-800 text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow-md shadow-emerald-900/15 transition hover:scale-105">
+              <button
+                className="bg-gradient-to-r from-[#0a1535] to-emerald-700 hover:from-[#0a2a4a] hover:to-emerald-800 text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow-md shadow-emerald-900/15 transition hover:scale-105"
+                onClick={openModal}
+              >
                 Apply Now →
               </button>
 
