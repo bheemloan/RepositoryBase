@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -11,11 +12,8 @@ interface CalculatorModalProps {
 
 export const CalculatorModal = ({ type, onClose }: CalculatorModalProps) => {
   useEffect(() => {
-    if (type) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    document.body.style.overflow = type ? "hidden" : "unset";
+
     return () => {
       document.body.style.overflow = "unset";
     };
@@ -27,13 +25,10 @@ export const CalculatorModal = ({ type, onClose }: CalculatorModalProps) => {
     <>
       <style jsx global>{`
         @keyframes calcFadeIn {
-          from {
-            opacity: 0;
-          }
-          to {
-            opacity: 1;
-          }
+          from { opacity: 0; }
+          to { opacity: 1; }
         }
+
         @keyframes calcPopIn {
           from {
             opacity: 0;
@@ -44,6 +39,7 @@ export const CalculatorModal = ({ type, onClose }: CalculatorModalProps) => {
             transform: scale(1) translateY(0);
           }
         }
+
         .calc-slider {
           -webkit-appearance: none;
           appearance: none;
@@ -52,14 +48,15 @@ export const CalculatorModal = ({ type, onClose }: CalculatorModalProps) => {
           border-radius: 9999px;
           background: linear-gradient(
             to right,
-            #2563eb 0%,
-            #2563eb var(--progress, 50%),
-            #e2e8f0 var(--progress, 50%),
-            #e2e8f0 100%
+            #059669 0%,
+            #059669 var(--progress, 50%),
+            #d1fae5 var(--progress, 50%),
+            #d1fae5 100%
           );
           outline: none;
           cursor: pointer;
         }
+
         .calc-slider::-webkit-slider-thumb {
           -webkit-appearance: none;
           appearance: none;
@@ -67,25 +64,28 @@ export const CalculatorModal = ({ type, onClose }: CalculatorModalProps) => {
           height: 16px;
           border-radius: 50%;
           background: #ffffff;
-          border: 3px solid #2563eb;
-          box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
+          border: 3px solid #059669;
+          box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3);
           cursor: pointer;
           transition: all 0.2s;
         }
+
         .calc-slider::-webkit-slider-thumb:hover {
           transform: scale(1.15);
         }
+
         .calc-slider::-moz-range-thumb {
           width: 16px;
           height: 16px;
           border-radius: 50%;
           background: #ffffff;
-          border: 3px solid #2563eb;
-          box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
+          border: 3px solid #059669;
+          box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3);
           cursor: pointer;
         }
       `}</style>
 
+      {/* Modal Overlay */}
       <div
         className="fixed inset-0 z-[1000] bg-slate-900/70 backdrop-blur-md flex items-center justify-center p-3 animate-[calcFadeIn_0.25s_ease-out]"
         onClick={onClose}
@@ -94,9 +94,9 @@ export const CalculatorModal = ({ type, onClose }: CalculatorModalProps) => {
           className="relative bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[88vh] overflow-hidden flex flex-col animate-[calcPopIn_0.35s_ease-out]"
           onClick={(e) => e.stopPropagation()}
         >
-          {/* ===== HEADER ===== */}
-          <div className="relative bg-gradient-to-br from-[#0a1535] via-[#132a5c] to-[#1e3a8a] text-white px-5 py-4 overflow-hidden flex-shrink-0">
-            <div className="absolute -top-8 -right-8 w-28 h-28 bg-blue-500/20 rounded-full blur-2xl" />
+          {/* Header */}
+          <div className="relative bg-gradient-to-br from-[#0a1535] via-[#0a2a4a] to-emerald-800 text-white px-5 py-4 overflow-hidden flex-shrink-0">
+            <div className="absolute -top-8 -right-8 w-28 h-28 bg-emerald-500/20 rounded-full blur-2xl" />
 
             <div className="relative flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -106,6 +106,7 @@ export const CalculatorModal = ({ type, onClose }: CalculatorModalProps) => {
                   {type === "fd" && "🏦"}
                   {type === "tax" && "📊"}
                 </div>
+
                 <div>
                   <h3 className="font-bold text-sm leading-tight">
                     {type === "emi" && "EMI Calculator"}
@@ -113,7 +114,8 @@ export const CalculatorModal = ({ type, onClose }: CalculatorModalProps) => {
                     {type === "fd" && "FD / RD Calculator"}
                     {type === "tax" && "Income Tax Calculator"}
                   </h3>
-                  <p className="text-[10px] text-blue-200 mt-0.5">
+
+                  <p className="text-[10px] text-emerald-200 mt-0.5">
                     {type === "emi" && "Calculate monthly loan EMI"}
                     {type === "sip" && "Plan mutual fund investments"}
                     {type === "fd" && "Returns on fixed & recurring deposits"}
@@ -121,6 +123,7 @@ export const CalculatorModal = ({ type, onClose }: CalculatorModalProps) => {
                   </p>
                 </div>
               </div>
+
               <button
                 onClick={onClose}
                 aria-label="Close"
@@ -131,7 +134,7 @@ export const CalculatorModal = ({ type, onClose }: CalculatorModalProps) => {
             </div>
           </div>
 
-          {/* ===== BODY ===== */}
+          {/* Calculator Body */}
           <div className="p-4 overflow-y-auto">
             {type === "emi" && <EMICalculator />}
             {type === "sip" && <SIPCalculator />}
@@ -153,6 +156,7 @@ const EMICalculator = () => {
   const [tenure, setTenure] = useState(24);
 
   const monthlyRate = rate / 12 / 100;
+
   const emi =
     monthlyRate === 0
       ? amount / tenure
@@ -165,7 +169,7 @@ const EMICalculator = () => {
 
   return (
     <div className="space-y-4">
-      <div className="bg-slate-50 rounded-xl p-4 space-y-4 border border-slate-100">
+      <div className="bg-gradient-to-br from-white to-emerald-50/70 rounded-xl p-4 space-y-4 border border-emerald-100">
         <SliderField
           label="Loan Amount"
           value={amount}
@@ -176,6 +180,7 @@ const EMICalculator = () => {
           format={(v) => `₹${v.toLocaleString("en-IN")}`}
           icon="💰"
         />
+
         <SliderField
           label="Interest Rate (p.a.)"
           value={rate}
@@ -186,6 +191,7 @@ const EMICalculator = () => {
           format={(v) => `${v}%`}
           icon="📊"
         />
+
         <SliderField
           label="Tenure"
           value={tenure}
@@ -198,49 +204,57 @@ const EMICalculator = () => {
         />
       </div>
 
-      <div className="relative overflow-hidden bg-gradient-to-br from-blue-600 via-blue-700 to-[#0a1535] rounded-xl p-4 text-white">
-        <div className="absolute -top-8 -right-8 w-24 h-24 bg-white/10 rounded-full blur-2xl" />
+      {/* EMI Result */}
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#0a1535] via-[#0a2a4a] to-emerald-700 rounded-xl p-4 text-white">
+        <div className="absolute -top-8 -right-8 w-24 h-24 bg-emerald-400/20 rounded-full blur-2xl" />
+
         <div className="relative">
-          <p className="text-[10px] text-blue-100 uppercase tracking-widest font-semibold">
+          <p className="text-[10px] text-emerald-100 uppercase tracking-widest font-semibold">
             Monthly EMI
           </p>
+
           <p className="text-2xl font-bold text-white mt-0.5">
             ₹{Math.round(emi).toLocaleString("en-IN")}
           </p>
 
           <div className="w-full h-1.5 bg-white/20 rounded-full mt-2.5 overflow-hidden flex">
             <div
-              className="h-full bg-blue-300"
+              className="h-full bg-emerald-300"
               style={{ width: `${principalPercent}%` }}
             />
             <div
-              className="h-full bg-yellow-400"
+              className="h-full bg-lime-300"
               style={{ width: `${100 - principalPercent}%` }}
             />
           </div>
-          <div className="flex justify-between text-[9px] text-blue-100 mt-1.5">
+
+          <div className="flex justify-between text-[9px] text-emerald-100 mt-1.5">
             <span className="flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-300" />{" "}
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-300" />
               Principal
             </span>
+
             <span className="flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-yellow-400" />{" "}
+              <span className="w-1.5 h-1.5 rounded-full bg-lime-300" />
               Interest
             </span>
           </div>
 
           <div className="grid grid-cols-2 gap-3 mt-3.5 pt-3.5 border-t border-white/10">
             <div>
-              <p className="text-[9px] text-blue-200 uppercase">Principal</p>
+              <p className="text-[9px] text-emerald-200 uppercase">
+                Principal
+              </p>
               <p className="text-xs font-bold mt-0.5">
                 ₹{amount.toLocaleString("en-IN")}
               </p>
             </div>
+
             <div>
-              <p className="text-[9px] text-blue-200 uppercase">
+              <p className="text-[9px] text-emerald-200 uppercase">
                 Total Interest
               </p>
-              <p className="text-xs font-bold text-yellow-300 mt-0.5">
+              <p className="text-xs font-bold text-lime-300 mt-0.5">
                 ₹{Math.round(totalInterest).toLocaleString("en-IN")}
               </p>
             </div>
@@ -248,7 +262,7 @@ const EMICalculator = () => {
         </div>
       </div>
 
-      <button className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white text-sm font-semibold py-2.5 rounded-lg transition-all shadow-md shadow-blue-600/30 hover:scale-[1.02] active:scale-[0.98]">
+      <button className="w-full bg-gradient-to-r from-[#0a1535] to-emerald-700 hover:from-[#0a2a4a] hover:to-emerald-800 text-white text-sm font-semibold py-2.5 rounded-lg transition-all shadow-md shadow-emerald-900/20 hover:scale-[1.02] active:scale-[0.98]">
         Apply With This Plan →
       </button>
     </div>
@@ -265,6 +279,7 @@ const SIPCalculator = () => {
 
   const months = years * 12;
   const monthlyRate = rate / 12 / 100;
+
   const futureValue =
     monthlyRate === 0
       ? monthly * months
@@ -278,7 +293,7 @@ const SIPCalculator = () => {
 
   return (
     <div className="space-y-4">
-      <div className="bg-slate-50 rounded-xl p-4 space-y-4 border border-slate-100">
+      <div className="bg-gradient-to-br from-white to-emerald-50/70 rounded-xl p-4 space-y-4 border border-emerald-100">
         <SliderField
           label="Monthly Investment"
           value={monthly}
@@ -289,6 +304,7 @@ const SIPCalculator = () => {
           format={(v) => `₹${v.toLocaleString("en-IN")}`}
           icon="💵"
         />
+
         <SliderField
           label="Expected Return (p.a.)"
           value={rate}
@@ -299,6 +315,7 @@ const SIPCalculator = () => {
           format={(v) => `${v}%`}
           icon="📈"
         />
+
         <SliderField
           label="Period"
           value={years}
@@ -311,48 +328,57 @@ const SIPCalculator = () => {
         />
       </div>
 
-      <div className="relative overflow-hidden bg-gradient-to-br from-emerald-600 via-emerald-700 to-[#0a1535] rounded-xl p-4 text-white">
-        <div className="absolute -top-8 -right-8 w-24 h-24 bg-white/10 rounded-full blur-2xl" />
+      {/* SIP Result */}
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#0a1535] via-[#0a2a4a] to-emerald-700 rounded-xl p-4 text-white">
+        <div className="absolute -top-8 -right-8 w-24 h-24 bg-emerald-400/20 rounded-full blur-2xl" />
+
         <div className="relative">
           <p className="text-[10px] text-emerald-100 uppercase tracking-widest font-semibold">
             Estimated Future Value
           </p>
+
           <p className="text-2xl font-bold text-white mt-0.5">
             ₹{Math.round(futureValue).toLocaleString("en-IN")}
           </p>
 
           <div className="w-full h-1.5 bg-white/20 rounded-full mt-2.5 overflow-hidden flex">
             <div
-              className="h-full bg-blue-300"
+              className="h-full bg-emerald-300"
               style={{ width: `${investedPercent}%` }}
             />
             <div
-              className="h-full bg-emerald-300"
+              className="h-full bg-lime-300"
               style={{ width: `${100 - investedPercent}%` }}
             />
           </div>
+
           <div className="flex justify-between text-[9px] text-emerald-100 mt-1.5">
             <span className="flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-300" /> Invested
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-300" />
+              Invested
             </span>
+
             <span className="flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-300" />{" "}
+              <span className="w-1.5 h-1.5 rounded-full bg-lime-300" />
               Returns
             </span>
           </div>
 
           <div className="grid grid-cols-2 gap-3 mt-3.5 pt-3.5 border-t border-white/10">
             <div>
-              <p className="text-[9px] text-emerald-200 uppercase">Invested</p>
+              <p className="text-[9px] text-emerald-200 uppercase">
+                Invested
+              </p>
               <p className="text-xs font-bold mt-0.5">
                 ₹{invested.toLocaleString("en-IN")}
               </p>
             </div>
+
             <div>
               <p className="text-[9px] text-emerald-200 uppercase">
                 Est. Returns
               </p>
-              <p className="text-xs font-bold text-emerald-300 mt-0.5">
+              <p className="text-xs font-bold text-lime-300 mt-0.5">
                 ₹{Math.round(returns).toLocaleString("en-IN")}
               </p>
             </div>
@@ -360,7 +386,7 @@ const SIPCalculator = () => {
         </div>
       </div>
 
-      <button className="w-full bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white text-sm font-semibold py-2.5 rounded-lg transition-all shadow-md shadow-emerald-600/30 hover:scale-[1.02] active:scale-[0.98]">
+      <button className="w-full bg-gradient-to-r from-[#0a1535] to-emerald-700 hover:from-[#0a2a4a] hover:to-emerald-800 text-white text-sm font-semibold py-2.5 rounded-lg transition-all shadow-md shadow-emerald-900/20 hover:scale-[1.02] active:scale-[0.98]">
         Start SIP Now →
       </button>
     </div>
@@ -386,10 +412,12 @@ const FDCalculator = () => {
     const monthly = amount / 12;
     const monthlyRate = rate / 12 / 100;
     const months = years * 12;
+
     maturity =
       monthly *
       ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) *
       (1 + monthlyRate);
+
     invested = monthly * months;
   }
 
@@ -398,30 +426,31 @@ const FDCalculator = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex gap-1 p-1 bg-slate-100 rounded-lg">
+      <div className="flex gap-1 p-1 bg-emerald-50 rounded-lg border border-emerald-100">
         <button
           onClick={() => setMode("fd")}
           className={`flex-1 py-2 text-xs font-semibold rounded-md transition-all ${
             mode === "fd"
-              ? "bg-white text-[#0a1535] shadow-sm"
-              : "text-slate-500 hover:text-slate-700"
+              ? "bg-gradient-to-r from-[#0a1535] to-emerald-700 text-white shadow-sm"
+              : "text-slate-500 hover:text-emerald-700"
           }`}
         >
           Fixed Deposit
         </button>
+
         <button
           onClick={() => setMode("rd")}
           className={`flex-1 py-2 text-xs font-semibold rounded-md transition-all ${
             mode === "rd"
-              ? "bg-white text-[#0a1535] shadow-sm"
-              : "text-slate-500 hover:text-slate-700"
+              ? "bg-gradient-to-r from-[#0a1535] to-emerald-700 text-white shadow-sm"
+              : "text-slate-500 hover:text-emerald-700"
           }`}
         >
           Recurring Deposit
         </button>
       </div>
 
-      <div className="bg-slate-50 rounded-xl p-4 space-y-4 border border-slate-100">
+      <div className="bg-gradient-to-br from-white to-emerald-50/70 rounded-xl p-4 space-y-4 border border-emerald-100">
         <SliderField
           label={mode === "fd" ? "Total Investment" : "Yearly Investment"}
           value={amount}
@@ -432,6 +461,7 @@ const FDCalculator = () => {
           format={(v) => `₹${v.toLocaleString("en-IN")}`}
           icon="💵"
         />
+
         <SliderField
           label="Interest Rate (p.a.)"
           value={rate}
@@ -442,6 +472,7 @@ const FDCalculator = () => {
           format={(v) => `${v}%`}
           icon="📊"
         />
+
         <SliderField
           label="Period"
           value={years}
@@ -454,48 +485,57 @@ const FDCalculator = () => {
         />
       </div>
 
-      <div className="relative overflow-hidden bg-gradient-to-br from-purple-600 via-purple-700 to-[#0a1535] rounded-xl p-4 text-white">
-        <div className="absolute -top-8 -right-8 w-24 h-24 bg-white/10 rounded-full blur-2xl" />
+      {/* FD / RD Result */}
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#0a1535] via-[#0a2a4a] to-emerald-700 rounded-xl p-4 text-white">
+        <div className="absolute -top-8 -right-8 w-24 h-24 bg-emerald-400/20 rounded-full blur-2xl" />
+
         <div className="relative">
-          <p className="text-[10px] text-purple-100 uppercase tracking-widest font-semibold">
+          <p className="text-[10px] text-emerald-100 uppercase tracking-widest font-semibold">
             Maturity Amount
           </p>
+
           <p className="text-2xl font-bold text-white mt-0.5">
             ₹{Math.round(maturity).toLocaleString("en-IN")}
           </p>
 
           <div className="w-full h-1.5 bg-white/20 rounded-full mt-2.5 overflow-hidden flex">
             <div
-              className="h-full bg-blue-300"
+              className="h-full bg-emerald-300"
               style={{ width: `${investedPercent}%` }}
             />
             <div
-              className="h-full bg-purple-300"
+              className="h-full bg-lime-300"
               style={{ width: `${100 - investedPercent}%` }}
             />
           </div>
-          <div className="flex justify-between text-[9px] text-purple-100 mt-1.5">
+
+          <div className="flex justify-between text-[9px] text-emerald-100 mt-1.5">
             <span className="flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-300" /> Invested
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-300" />
+              Invested
             </span>
+
             <span className="flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-purple-300" />{" "}
+              <span className="w-1.5 h-1.5 rounded-full bg-lime-300" />
               Returns
             </span>
           </div>
 
           <div className="grid grid-cols-2 gap-3 mt-3.5 pt-3.5 border-t border-white/10">
             <div>
-              <p className="text-[9px] text-purple-200 uppercase">Invested</p>
+              <p className="text-[9px] text-emerald-200 uppercase">
+                Invested
+              </p>
               <p className="text-xs font-bold mt-0.5">
                 ₹{Math.round(invested).toLocaleString("en-IN")}
               </p>
             </div>
+
             <div>
-              <p className="text-[9px] text-purple-200 uppercase">
+              <p className="text-[9px] text-emerald-200 uppercase">
                 Est. Returns
               </p>
-              <p className="text-xs font-bold text-purple-300 mt-0.5">
+              <p className="text-xs font-bold text-lime-300 mt-0.5">
                 ₹{Math.round(returns).toLocaleString("en-IN")}
               </p>
             </div>
@@ -503,7 +543,7 @@ const FDCalculator = () => {
         </div>
       </div>
 
-      <button className="w-full bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white text-sm font-semibold py-2.5 rounded-lg transition-all shadow-md shadow-purple-600/30 hover:scale-[1.02] active:scale-[0.98]">
+      <button className="w-full bg-gradient-to-r from-[#0a1535] to-emerald-700 hover:from-[#0a2a4a] hover:to-emerald-800 text-white text-sm font-semibold py-2.5 rounded-lg transition-all shadow-md shadow-emerald-900/20 hover:scale-[1.02] active:scale-[0.98]">
         Book {mode === "fd" ? "FD" : "RD"} Now →
       </button>
     </div>
@@ -519,21 +559,33 @@ const TaxCalculator = () => {
 
   const calculateNew = (inc: number) => {
     let tax = 0;
-    if (inc > 300000 && inc <= 700000) tax = (inc - 300000) * 0.05;
-    else if (inc > 700000 && inc <= 1000000) tax = 20000 + (inc - 700000) * 0.1;
-    else if (inc > 1000000 && inc <= 1200000)
+
+    if (inc > 300000 && inc <= 700000) {
+      tax = (inc - 300000) * 0.05;
+    } else if (inc > 700000 && inc <= 1000000) {
+      tax = 20000 + (inc - 700000) * 0.1;
+    } else if (inc > 1000000 && inc <= 1200000) {
       tax = 50000 + (inc - 1000000) * 0.15;
-    else if (inc > 1200000 && inc <= 1500000)
+    } else if (inc > 1200000 && inc <= 1500000) {
       tax = 80000 + (inc - 1200000) * 0.2;
-    else if (inc > 1500000) tax = 140000 + (inc - 1500000) * 0.3;
+    } else if (inc > 1500000) {
+      tax = 140000 + (inc - 1500000) * 0.3;
+    }
+
     return tax;
   };
 
   const calculateOld = (inc: number) => {
     let tax = 0;
-    if (inc > 250000 && inc <= 500000) tax = (inc - 250000) * 0.05;
-    else if (inc > 500000 && inc <= 1000000) tax = 12500 + (inc - 500000) * 0.2;
-    else if (inc > 1000000) tax = 112500 + (inc - 1000000) * 0.3;
+
+    if (inc > 250000 && inc <= 500000) {
+      tax = (inc - 250000) * 0.05;
+    } else if (inc > 500000 && inc <= 1000000) {
+      tax = 12500 + (inc - 500000) * 0.2;
+    } else if (inc > 1000000) {
+      tax = 112500 + (inc - 1000000) * 0.3;
+    }
+
     return tax;
   };
 
@@ -546,30 +598,31 @@ const TaxCalculator = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex gap-1 p-1 bg-slate-100 rounded-lg">
+      <div className="flex gap-1 p-1 bg-emerald-50 rounded-lg border border-emerald-100">
         <button
           onClick={() => setRegime("new")}
           className={`flex-1 py-2 text-xs font-semibold rounded-md transition-all ${
             regime === "new"
-              ? "bg-white text-[#0a1535] shadow-sm"
-              : "text-slate-500 hover:text-slate-700"
+              ? "bg-gradient-to-r from-[#0a1535] to-emerald-700 text-white shadow-sm"
+              : "text-slate-500 hover:text-emerald-700"
           }`}
         >
           New Regime
         </button>
+
         <button
           onClick={() => setRegime("old")}
           className={`flex-1 py-2 text-xs font-semibold rounded-md transition-all ${
             regime === "old"
-              ? "bg-white text-[#0a1535] shadow-sm"
-              : "text-slate-500 hover:text-slate-700"
+              ? "bg-gradient-to-r from-[#0a1535] to-emerald-700 text-white shadow-sm"
+              : "text-slate-500 hover:text-emerald-700"
           }`}
         >
           Old Regime
         </button>
       </div>
 
-      <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
+      <div className="bg-gradient-to-br from-white to-emerald-50/70 rounded-xl p-4 border border-emerald-100">
         <SliderField
           label="Annual Income"
           value={income}
@@ -582,16 +635,20 @@ const TaxCalculator = () => {
         />
       </div>
 
-      <div className="relative overflow-hidden bg-gradient-to-br from-rose-600 via-rose-700 to-[#0a1535] rounded-xl p-4 text-white">
-        <div className="absolute -top-8 -right-8 w-24 h-24 bg-white/10 rounded-full blur-2xl" />
+      {/* Tax Result */}
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#0a1535] via-[#0a2a4a] to-emerald-700 rounded-xl p-4 text-white">
+        <div className="absolute -top-8 -right-8 w-24 h-24 bg-emerald-400/20 rounded-full blur-2xl" />
+
         <div className="relative">
-          <p className="text-[10px] text-rose-100 uppercase tracking-widest font-semibold">
+          <p className="text-[10px] text-emerald-100 uppercase tracking-widest font-semibold">
             Total Tax Payable
           </p>
+
           <p className="text-2xl font-bold text-white mt-0.5">
             ₹{Math.round(totalTax).toLocaleString("en-IN")}
           </p>
-          <p className="text-[10px] text-rose-200 mt-0.5">
+
+          <p className="text-[10px] text-emerald-200 mt-0.5">
             Effective Rate:{" "}
             <span className="font-bold text-white">
               {effectiveRate.toFixed(2)}%
@@ -604,30 +661,38 @@ const TaxCalculator = () => {
               style={{ width: `${100 - taxPercent}%` }}
             />
             <div
-              className="h-full bg-rose-300"
+              className="h-full bg-lime-300"
               style={{ width: `${taxPercent}%` }}
             />
           </div>
-          <div className="flex justify-between text-[9px] text-rose-100 mt-1.5">
+
+          <div className="flex justify-between text-[9px] text-emerald-100 mt-1.5">
             <span className="flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-300" /> Take
-              Home
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-300" />
+              Take Home
             </span>
+
             <span className="flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-rose-300" /> Tax
+              <span className="w-1.5 h-1.5 rounded-full bg-lime-300" />
+              Tax
             </span>
           </div>
 
           <div className="grid grid-cols-2 gap-3 mt-3.5 pt-3.5 border-t border-white/10">
             <div>
-              <p className="text-[9px] text-rose-200 uppercase">Base + Cess</p>
+              <p className="text-[9px] text-emerald-200 uppercase">
+                Base + Cess
+              </p>
               <p className="text-xs font-bold mt-0.5">
                 ₹{Math.round(tax).toLocaleString("en-IN")}
               </p>
             </div>
+
             <div>
-              <p className="text-[9px] text-rose-200 uppercase">Take Home</p>
-              <p className="text-xs font-bold text-emerald-300 mt-0.5">
+              <p className="text-[9px] text-emerald-200 uppercase">
+                Take Home
+              </p>
+              <p className="text-xs font-bold text-lime-300 mt-0.5">
                 ₹{Math.round(takeHome).toLocaleString("en-IN")}
               </p>
             </div>
@@ -635,7 +700,7 @@ const TaxCalculator = () => {
         </div>
       </div>
 
-      <button className="w-full bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white text-sm font-semibold py-2.5 rounded-lg transition-all shadow-md shadow-rose-600/30 hover:scale-[1.02] active:scale-[0.98]">
+      <button className="w-full bg-gradient-to-r from-[#0a1535] to-emerald-700 hover:from-[#0a2a4a] hover:to-emerald-800 text-white text-sm font-semibold py-2.5 rounded-lg transition-all shadow-md shadow-emerald-900/20 hover:scale-[1.02] active:scale-[0.98]">
         File ITR With Expert →
       </button>
     </div>
@@ -673,10 +738,12 @@ const SliderField = ({
           {icon && <span className="text-sm">{icon}</span>}
           {label}
         </label>
-        <span className="text-xs font-bold text-blue-600 bg-white px-2 py-0.5 rounded border border-blue-100">
+
+        <span className="text-xs font-bold text-emerald-700 bg-white px-2 py-0.5 rounded border border-emerald-100">
           {format(value)}
         </span>
       </div>
+
       <input
         type="range"
         min={min}
@@ -687,6 +754,7 @@ const SliderField = ({
         className="calc-slider"
         style={{ ["--progress" as any]: `${percent}%` }}
       />
+
       <div className="flex justify-between text-[9px] text-slate-400 mt-1">
         <span>{format(min)}</span>
         <span>{format(max)}</span>

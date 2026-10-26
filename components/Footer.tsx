@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BlogSheet } from "../components/BlogSheet/BlogSheet";
 import { usePathname } from "next/navigation";
 
 /* ============ NAV DATA ============ */
@@ -24,11 +25,8 @@ const resources = [
   { name: "BheemLoan Score", href: "/BheemLoan-score" },
   { name: "BheemLoan Calculator", href: "/calculators" },
   { name: "Quick Loans", href: "/quick-loans" },
-  { name: "BheemLoan Games", href: "/games" },
-  { name: "BheemLoan Card", href: "/card" },
   { name: "Gold Rate Today", href: "/gold-rate" },
   { name: "Our Business Partners", href: "/partners" },
-  { name: "Statutory Disclosure", href: "/statutory-disclosure" },
   { name: "Grievance Redressal", href: "/grievance" },
 ];
 
@@ -38,11 +36,6 @@ const company = [
   { name: "Features", href: "/features" },
   { name: "BheemLoan App", href: "/app" },
   { name: "Testimonials", href: "/testimonials" },
-  { name: "Blog", href: "/blog" },
-  { name: "Sitemap", href: "/sitemap" },
-  { name: "Press Release", href: "/press" },
-  { name: "Newsroom", href: "/newsroom" },
-  { name: "FAQ", href: "/faq" },
 ];
 
 const socials = [
@@ -60,13 +53,16 @@ const socials = [
 export default function Footer() {
   const pathname = usePathname();
 
+  const blogLinkClass =
+    "inline-block cursor-pointer text-xs text-slate-300/80 transition-colors duration-200 hover:translate-x-0.5 hover:text-emerald-300";
+
   return (
-    <footer className="relative overflow-hidden bg-gradient-to-br from-[#0a1535] via-[#0a2a4a] to-emerald-950 text-slate-300 pt-12 pb-6 border-t border-white/10 text-sm">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-gradient-to-br from-[#0a1535] via-[#0a2a4a] to-emerald-950 pt-12 pb-6 text-sm text-slate-300">
       {/* Decorative Background Glows */}
       <div className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-emerald-400/[0.07] blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-blue-400/[0.07] blur-3xl" />
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-7">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-8 px-5 sm:grid-cols-2 sm:px-6 lg:grid-cols-5 lg:gap-7 lg:px-8">
         {/* ============ Column 1: Brand Info & Socials ============ */}
         <div className="space-y-4">
           <Link
@@ -77,7 +73,7 @@ export default function Footer() {
             <span className="text-emerald-300">Loan</span>
           </Link>
 
-          <p className="text-xs text-slate-300/80 leading-relaxed">
+          <p className="text-xs leading-relaxed text-slate-300/80">
             With the highest loan approval rate in the industry, BheemLoan
             offers a solution to each of your financial nuances at your
             fingertips.
@@ -129,14 +125,41 @@ export default function Footer() {
         {/* ============ Column 3: Resources ============ */}
         <FooterColumn title="Resources" items={resources} pathname={pathname} />
 
-        {/* ============ Column 4: Company ============ */}
-        <FooterColumn title="Company" items={company} pathname={pathname} />
+        {/* ============ Column 4: Company & Blog ============ */}
+        <div>
+          <FooterHeading title="Company" />
+
+          <ul className="space-y-2.5 text-xs text-slate-300/80">
+            {company.map((item) => {
+              const isActive = pathname === item.href;
+
+              return (
+                <li key={item.name}>
+                  <Link
+                    href={item.href}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`inline-block transition-colors duration-200 hover:translate-x-0.5 hover:text-emerald-300 ${
+                      isActive ? "font-semibold text-emerald-300" : ""
+                    }`}
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              );
+            })}
+
+            {/* Same BlogSheet component used in Navbar */}
+            <li>
+              <BlogSheet className={blogLinkClass} />
+            </li>
+          </ul>
+        </div>
 
         {/* ============ Column 5: Address & Widgets ============ */}
         <div className="space-y-4">
           <FooterHeading title="Address" />
 
-          <p className="text-xs text-slate-300/80 leading-relaxed">
+          <p className="text-xs leading-relaxed text-slate-300/80">
             No: 1187, Bhagwati, 5th main, 21st Cross Rd, 7th Sector, HSR Layout,
             Bengaluru, Karnataka 560102
           </p>
