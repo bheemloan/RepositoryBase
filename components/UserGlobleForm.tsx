@@ -2,10 +2,13 @@
 
 import { useState } from "react";
 import { useModal } from "@/context/ModalContext";
+import { saveUserInfo } from "@/components/ApiService/userApiServices"; 
+import Cookies from "js-cookie";
 
 export const UserGlobleForm = () => {
   const { isOpen, closeModal } = useModal();
   const [step, setStep] = useState(1);
+  const [loading, setLoading] = useState(false);
   const [showSuccessToast, setShowSuccessToast] = useState(false);
 
   // A to Z saare fields ke liye state
@@ -32,19 +35,31 @@ export const UserGlobleForm = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Submitted Data:", formData);
+    setLoading(true);
 
-    // Modal band karein
-    closeModal();
-    setStep(1); // Reset step
+    try {
+      // API call jo aapne banayi hai
+      const response = await saveUserInfo(formData);
+      console.log("Data successfully saved:", response);
 
-    // Left side success toast show karein
-    setShowSuccessToast(true);
-    setTimeout(() => {
-      setShowSuccessToast(false);
-    }, 4000); // 4 seconds baad automatic gayab ho jayega
+      // Modal band karein aur step reset karein
+      closeModal();
+      setStep(1);
+
+      // Success toast show karein
+      setShowSuccessToast(true);
+      setTimeout(() => {
+        setShowSuccessToast(false);
+      }, 4000); // 4 seconds baad gayab ho jayega
+
+    } catch (error) {
+      console.error("Error saving user info:", error);
+      alert("Kuch error aa gaya, kripya dobara koshish karein.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -321,9 +336,10 @@ export const UserGlobleForm = () => {
                     </button>
                     <button
                       type="submit"
-                      className="w-1/2 bg-emerald-400 hover:bg-emerald-300 text-[#0a1535] font-bold p-3.5 rounded-xl shadow-lg shadow-emerald-400/20 transition hover:scale-[1.01]"
+                      disabled={loading}
+                      className="w-1/2 bg-emerald-400 hover:bg-emerald-300 text-[#0a1535] font-bold p-3.5 rounded-xl shadow-lg shadow-emerald-400/20 transition hover:scale-[1.01] disabled:opacity-50"
                     >
-                      Get Offers 🚀
+                      {loading ? "Submitting..." : "Get Offers 🚀"}
                     </button>
                   </div>
                 </div>

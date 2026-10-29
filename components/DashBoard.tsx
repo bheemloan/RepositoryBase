@@ -4,10 +4,10 @@ import { AppDownloadPopup } from "./AppDownloadPopup";
 import { CalculatorModal, CalculatorType } from "./CalculatorModal";
 import { FinancialSolutions } from "./FinancialSolutions";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
-import animationData from '../public/animations/loan-animation.json';
+import animationData from "../public/animations/loan-animation.json";
 import { useModal } from "@/context/ModalContext";
 import Cookies from "js-cookie";
-
+import { getUserData } from "../components/ApiService/userApiServices";
 import { useOtpModal } from "@/context/OtpModalContext";
 import { useRouter } from "next/navigation";
 /* ============ COUNT UP COMPONENT ============ */
@@ -57,7 +57,6 @@ const CountUp = ({
       if (startTime === null) startTime = timestamp;
       const progress = Math.min((timestamp - startTime) / duration, 1);
 
-      // easeOutCubic — smooth end
       const eased = 1 - Math.pow(1 - progress, 3);
       setCount(eased * end);
 
@@ -87,18 +86,29 @@ const CountUp = ({
 };
 
 export const DashBoard = (props: {}) => {
-  /* ============ HERO CAROUSEL STATE ============ */
   const router = useRouter();
-
+  const [userData, setUserData] = useState<any>(null);
   const { openOtpModal } = useOtpModal();
-  const handleApplyNow = () => {
+  const handleApplyNow = async () => {
     const phone = Cookies.get("phone");
     const token = Cookies.get("token");
 
-    if (phone && token) {
-      openModal();
-    } else {
+    if (!phone || !token) {
       openOtpModal();
+      return;
+    }
+
+    try {
+      const data = await getUserData(phone);
+      if (data) {
+        setUserData(data);
+        router.push("/about");
+      } else {
+        openModal();
+      }
+    } catch (error) {
+      console.error("Failed to fetch user data:", error);
+      openModal();
     }
   };
   const { openModal } = useModal();
