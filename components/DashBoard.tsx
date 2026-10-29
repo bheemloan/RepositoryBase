@@ -4,7 +4,7 @@ import { AppDownloadPopup } from "./AppDownloadPopup";
 import { CalculatorModal, CalculatorType } from "./CalculatorModal";
 import { FinancialSolutions } from "./FinancialSolutions";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
-import loanAnimation from "../public/animations/loan-animation";
+import animationData from '../public/animations/loan-animation.json';
 import { useModal } from "@/context/ModalContext";
 import Cookies from "js-cookie";
 
