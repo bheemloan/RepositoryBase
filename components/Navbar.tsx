@@ -1,22 +1,70 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { BlogSheet } from "../components/BlogSheet/BlogSheet";
 import { useOtpModal } from "@/context/OtpModalContext";
+import Cookies from "js-cookie";
+import { useRouter } from "next/navigation";
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProductOpen, setIsProductOpen] = useState(false);
-  const { openOtpModal } = useOtpModal(); // 👈 OTP Modal Hook
-
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+
+  const { openOtpModal } = useOtpModal();
+  const router = useRouter();
+
+  // Check login status from cookies
+  useEffect(() => {
+    const checkLoginStatus = () => {
+      const phone = Cookies.get("phone");
+      const token = Cookies.get("token");
+
+      setIsLoggedIn(Boolean(phone && token));
+    };
+
+    checkLoginStatus();
+
+    // Listen for successful OTP verification
+    window.addEventListener("auth-change", checkLoginStatus);
+
+    return () => {
+      window.removeEventListener("auth-change", checkLoginStatus);
+    };
+  }, []);
+
+  // Logout function
+  const handleLogout = () => {
+    Cookies.remove("phone");
+    Cookies.remove("token");
+    Cookies.remove("name");
+    Cookies.remove("email");
+
+    setIsLoggedIn(false);
+    setIsProfileOpen(false);
+
+    window.dispatchEvent(new Event("auth-change"));
+    router.push("/");
+  };
 
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false);
     setIsProductOpen(false);
     setIsProfileOpen(false);
+  };
+
+  const handleApplyNow = () => {
+    const phone = Cookies.get("phone");
+    const token = Cookies.get("token");
+
+    if (phone && token) {
+      router.push("/about");
+      return;
+    }
+
+    openOtpModal();
   };
 
   const navLinkClass =
@@ -101,7 +149,6 @@ export default function Navbar() {
               Smart Link
             </Link>
 
-            {/* Blog Sheet Integration */}
             <BlogSheet className={navLinkClass} />
 
             <Link href="/Contact" className={navLinkClass}>
@@ -109,7 +156,7 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Desktop Action Buttons + Login / Logout / Profile */}
+          {/* Desktop Action Buttons */}
           <div className="hidden md:flex shrink-0 items-center gap-2 lg:gap-3">
             <Link
               href="/credit-score"
@@ -141,38 +188,47 @@ export default function Navbar() {
               <span className="whitespace-nowrap">Download App</span>
             </button>
 
-            {/* ================= LOGIN / PROFILE / LOGOUT SECTION ================= */}
+            {/* Login / Profile / Logout */}
             {isLoggedIn ? (
-              /* Profile Icon & Dropdown */
               <div className="relative group py-2">
                 <button
                   type="button"
+                  onClick={() => setIsProfileOpen((prev) => !prev)}
                   className="flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-400/10 p-1.5 pl-2.5 text-xs font-semibold hover:border-emerald-300 transition-all"
                 >
                   <span className="max-w-[80px] truncate text-emerald-200">
-                    Rahul M.
+                    {Cookies.get("name") || "My Profile"}
                   </span>
                   <div className="w-7 h-7 rounded-full bg-emerald-500 text-[#0a1535] flex items-center justify-center font-bold text-xs shadow">
-                    R
+                    {(Cookies.get("name") || "U").charAt(0).toUpperCase()}
                   </div>
                 </button>
 
-                {/* Profile Dropdown */}
-                <div className="absolute right-0 top-full z-50 hidden w-48 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#0a1535] via-[#0a2a4a] to-emerald-900 py-2 shadow-2xl group-hover:block">
+                <div
+                  className={`absolute right-0 top-full z-50 w-48 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#0a1535] via-[#0a2a4a] to-emerald-900 py-2 shadow-2xl ${
+                    isProfileOpen ? "block" : "hidden group-hover:block"
+                  }`}
+                >
                   <div className="px-4 py-2 border-b border-white/10">
-                    <p className="text-xs font-bold text-white">Rahul Mehta</p>
+                    <p className="text-xs font-bold text-white">
+                      {Cookies.get("name") || "Logged In User"}
+                    </p>
                     <p className="text-[10px] text-slate-300">
-                      rahul@example.com
+                      {Cookies.get("phone") || ""}
                     </p>
                   </div>
+
                   <Link
                     href="/profile"
+                    onClick={() => setIsProfileOpen(false)}
                     className="block px-4 py-2 text-xs text-slate-200 hover:bg-emerald-400/10 hover:text-emerald-300"
                   >
                     Profile Settings
                   </Link>
+
                   <button
-                    onClick={() => setIsLoggedIn(false)}
+                    type="button"
+                    onClick={handleLogout}
                     className="w-full text-left px-4 py-2 text-xs text-red-300 hover:bg-red-500/10 transition-colors"
                   >
                     Logout
@@ -180,10 +236,9 @@ export default function Navbar() {
                 </div>
               </div>
             ) : (
-              /* Desktop Login Button connected to Global OTP Modal */
               <button
                 type="button"
-                onClick={openOtpModal} // 👈 Click hone par OTP Popup khulega
+                onClick={handleApplyNow}
                 className="bg-emerald-400 hover:bg-emerald-300 text-[#0a1535] text-xs lg:text-sm font-bold px-4 py-2 rounded-lg transition-all shadow-md hover:scale-105"
               >
                 Login
@@ -302,7 +357,7 @@ export default function Navbar() {
               </div>
 
               <Link
-                href="/#"
+                href="/SmartLink"
                 onClick={closeMobileMenu}
                 className={navLinkClass}
               >
@@ -322,26 +377,36 @@ export default function Navbar() {
               </Link>
             </div>
 
-            {/* Mobile Action Buttons & Mobile Auth */}
+            {/* Mobile Action Buttons */}
             <div className="mt-5 flex flex-col gap-3 border-t border-white/10 px-2 pt-4">
               {isLoggedIn ? (
                 <div className="space-y-2">
                   <div className="p-3 rounded-lg bg-emerald-400/10 border border-emerald-400/30 flex items-center gap-3">
                     <div className="w-9 h-9 rounded-full bg-emerald-400 text-[#0a1535] flex items-center justify-center font-bold text-sm">
-                      R
+                      {(Cookies.get("name") || "U").charAt(0).toUpperCase()}
                     </div>
                     <div>
                       <p className="text-xs font-bold text-white">
-                        Rahul Mehta
+                        {Cookies.get("name") || "Logged In User"}
                       </p>
                       <p className="text-[10px] text-slate-300">
-                        rahul@example.com
+                        {Cookies.get("phone") || ""}
                       </p>
                     </div>
                   </div>
+
+                  <Link
+                    href="/profile"
+                    onClick={closeMobileMenu}
+                    className="block w-full py-2.5 text-center rounded-lg bg-emerald-400/10 text-emerald-200 text-xs font-semibold border border-emerald-400/30"
+                  >
+                    Profile Settings
+                  </Link>
+
                   <button
+                    type="button"
                     onClick={() => {
-                      setIsLoggedIn(false);
+                      handleLogout();
                       closeMobileMenu();
                     }}
                     className="w-full py-2.5 rounded-lg bg-red-500/20 text-red-300 text-xs font-semibold border border-red-500/30"
@@ -350,11 +415,10 @@ export default function Navbar() {
                   </button>
                 </div>
               ) : (
-                /* Mobile Login Button connected to Global OTP Modal */
                 <button
                   type="button"
                   onClick={() => {
-                    openOtpModal(); // 👈 Mobile me click hone par OTP Popup khulega
+                    openOtpModal();
                     closeMobileMenu();
                   }}
                   className="w-full bg-emerald-400 hover:bg-emerald-300 text-[#0a1535] text-sm font-bold py-3 rounded-lg transition-all"

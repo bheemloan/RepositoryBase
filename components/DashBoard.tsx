@@ -6,6 +6,10 @@ import { FinancialSolutions } from "./FinancialSolutions";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import loanAnimation from "../public/animations/loan-animation";
 import { useModal } from "@/context/ModalContext";
+import Cookies from "js-cookie";
+
+import { useOtpModal } from "@/context/OtpModalContext";
+import { useRouter } from "next/navigation";
 /* ============ COUNT UP COMPONENT ============ */
 const CountUp = ({
   end,
@@ -84,6 +88,19 @@ const CountUp = ({
 
 export const DashBoard = (props: {}) => {
   /* ============ HERO CAROUSEL STATE ============ */
+  const router = useRouter();
+
+  const { openOtpModal } = useOtpModal();
+  const handleApplyNow = () => {
+    const phone = Cookies.get("phone");
+    const token = Cookies.get("token");
+
+    if (phone && token) {
+      openModal();
+    } else {
+      openOtpModal();
+    }
+  };
   const { openModal } = useModal();
   const slides = useMemo(
     () => [
@@ -403,13 +420,18 @@ export const DashBoard = (props: {}) => {
 
             <div className="flex flex-wrap gap-3 pt-2">
               <button
+                type="button"
                 className="bg-gradient-to-r from-[#0a1535] to-emerald-700 hover:from-[#0a2a4a] hover:to-emerald-800 text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow-md shadow-emerald-900/15 transition hover:scale-105"
-                onClick={openModal}
+                onClick={handleApplyNow}
               >
                 Apply Now →
               </button>
 
-              <button className="bg-white hover:bg-emerald-50 text-[#0a1535] text-sm font-semibold px-5 py-2.5 rounded-lg border border-emerald-200 transition">
+              <button
+                type="button"
+                className="bg-white hover:bg-emerald-50 text-[#0a1535] text-sm font-semibold px-5 py-2.5 rounded-lg border border-emerald-200 transition"
+                onClick={handleApplyNow}
+              >
                 Check Eligibility
               </button>
             </div>
