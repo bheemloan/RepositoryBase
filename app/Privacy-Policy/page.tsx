@@ -74,10 +74,8 @@ export default function PrivacyPolicyPage() {
         </div>
       </section>
 
-      {/* ================= MAIN CONTENT ================= */}
       <section className="py-12 px-4 sm:px-8 lg:px-16">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-4 gap-8">
-          {/* ============ LEFT: Sticky Table of Contents ============ */}
           <aside className="lg:col-span-1 order-2 lg:order-1">
             <div className="lg:sticky lg:top-24 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
               <h3 className="text-[11px] font-bold text-emerald-600 uppercase tracking-widest mb-4">
@@ -97,9 +95,7 @@ export default function PrivacyPolicyPage() {
             </div>
           </aside>
 
-          {/* ============ RIGHT: Content ============ */}
           <article className="lg:col-span-3 order-1 lg:order-2 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-            {/* Intro Paragraphs */}
             <p className="mb-4 text-sm text-slate-600 leading-relaxed">
               This Privacy Policy (hereinafter referred to as "Policy") is in
               accordance with the Information Technology Act, 2000, the

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { BlogSheet } from "../components/BlogSheet/BlogSheet";
 import { useOtpModal } from "@/context/OtpModalContext";
@@ -12,6 +12,10 @@ export default function Navbar() {
   const [isProductOpen, setIsProductOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+
+  // Desktop product dropdown state
+  const [isDesktopProductOpen, setIsDesktopProductOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const { openOtpModal } = useOtpModal();
   const router = useRouter();
@@ -27,11 +31,27 @@ export default function Navbar() {
 
     checkLoginStatus();
 
-    // Listen for successful OTP verification
     window.addEventListener("auth-change", checkLoginStatus);
 
     return () => {
       window.removeEventListener("auth-change", checkLoginStatus);
+    };
+  }, []);
+
+  // Close dropdown on outside click
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsDesktopProductOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
 
@@ -53,6 +73,11 @@ export default function Navbar() {
     setIsMobileMenuOpen(false);
     setIsProductOpen(false);
     setIsProfileOpen(false);
+  };
+
+  const handleProductItemClick = () => {
+    setIsDesktopProductOpen(false);
+    closeMobileMenu();
   };
 
   const handleApplyNow = () => {
@@ -87,7 +112,6 @@ export default function Navbar() {
             <span className="text-emerald-300">Loan</span>
           </Link>
 
-          {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-7 text-sm font-medium">
             <Link href="/" className={navLinkClass}>
               Home
@@ -97,16 +121,24 @@ export default function Navbar() {
               About Us
             </Link>
 
-            {/* Desktop Product Dropdown */}
-            <div className="relative group py-2">
+            <div
+              className="relative py-2"
+              ref={dropdownRef}
+              onMouseEnter={() => setIsDesktopProductOpen(true)}
+              onMouseLeave={() => setIsDesktopProductOpen(false)}
+            >
               <button
                 type="button"
+                onClick={() => setIsDesktopProductOpen((prev) => !prev)}
                 className={`flex items-center gap-1 ${navLinkClass}`}
                 aria-haspopup="true"
+                aria-expanded={isDesktopProductOpen}
               >
                 Product
                 <svg
-                  className="h-4 w-4 transition-transform duration-200 group-hover:rotate-180"
+                  className={`h-4 w-4 transition-transform duration-200 ${
+                    isDesktopProductOpen ? "rotate-180" : ""
+                  }`}
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -120,29 +152,49 @@ export default function Navbar() {
                 </svg>
               </button>
 
-              <div className="absolute left-0 top-full z-50 hidden w-52 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#0a1535] via-[#0a2a4a] to-emerald-900 py-2 shadow-2xl group-hover:block group-focus-within:block">
-                <Link
-                  href="/products/personal-loan"
-                  className={productLinkClass}
-                >
-                  Personal Loan
-                </Link>
+              {isDesktopProductOpen && (
+                <div className="absolute left-0 top-full z-50 w-52 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#0a1535] via-[#0a2a4a] to-emerald-900 py-2 shadow-2xl">
+                  <Link
+                    href="/InstantLoan"
+                    onClick={handleProductItemClick}
+                    className={productLinkClass}
+                  >
+                    Instant Loan
+                  </Link>
 
-                <Link
-                  href="/products/business-loan"
-                  className={productLinkClass}
-                >
-                  Business Loan
-                </Link>
+                  <Link
+                    href="/personal-loan"
+                    onClick={handleProductItemClick}
+                    className={productLinkClass}
+                  >
+                    Personal Loan
+                  </Link>
 
-                <Link href="/products/home-loan" className={productLinkClass}>
-                  Home Loan
-                </Link>
+                  <Link
+                    href="/products/business-loan"
+                    onClick={handleProductItemClick}
+                    className={productLinkClass}
+                  >
+                    Business Loan
+                  </Link>
 
-                <Link href="/products/gold-loan" className={productLinkClass}>
-                  Gold Loan
-                </Link>
-              </div>
+                  <Link
+                    href="/products/home-loan"
+                    onClick={handleProductItemClick}
+                    className={productLinkClass}
+                  >
+                    Home Loan
+                  </Link>
+
+                  <Link
+                    href="/products/gold-loan"
+                    onClick={handleProductItemClick}
+                    className={productLinkClass}
+                  >
+                    Gold Loan
+                  </Link>
+                </div>
+              )}
             </div>
 
             <Link href="/SmartLink" className={navLinkClass}>
@@ -322,7 +374,15 @@ export default function Navbar() {
                 {isProductOpen && (
                   <div className="mt-3 flex flex-col gap-3 border-l-2 border-emerald-400/40 py-1 pl-4 text-xs">
                     <Link
-                      href="/products/personal-loan"
+                      href="/InstantLoan"
+                      onClick={closeMobileMenu}
+                      className={navLinkClass}
+                    >
+                      Instant Loan
+                    </Link>
+
+                    <Link
+                      href="/personal-loan"
                       onClick={closeMobileMenu}
                       className={navLinkClass}
                     >

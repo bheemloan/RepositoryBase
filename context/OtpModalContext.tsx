@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useCallback } from "react";
+import { useRouter } from "next/navigation";
 
 interface OtpModalContextType {
   isOtpOpen: boolean;
@@ -20,13 +21,26 @@ export const OtpModalProvider = ({
   children: React.ReactNode;
 }) => {
   const [isOtpOpen, setIsOtpOpen] = useState(false);
+  const router = useRouter();
 
-  const openOtpModal = () => setIsOtpOpen(true);
-  const closeOtpModal = () => setIsOtpOpen(false);
+  // Open OTP modal
+  const openOtpModal = useCallback(() => {
+    setIsOtpOpen(true);
+  }, []);
+
+  // Close OTP modal and redirect Home
+  const closeOtpModal = useCallback(() => {
+    setIsOtpOpen(false);
+    router.replace("/");
+  }, [router]);
 
   return (
     <OtpModalContext.Provider
-      value={{ isOtpOpen, openOtpModal, closeOtpModal }}
+      value={{
+        isOtpOpen,
+        openOtpModal,
+        closeOtpModal,
+      }}
     >
       {children}
     </OtpModalContext.Provider>

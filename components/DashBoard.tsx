@@ -102,7 +102,7 @@ export const DashBoard = (props: {}) => {
       const data = await getUserData(phone);
       if (data) {
         setUserData(data);
-        router.push("/about");
+        router.push("/personal-loan");
       } else {
         openModal();
       }

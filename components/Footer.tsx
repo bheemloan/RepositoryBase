@@ -6,8 +6,8 @@ import { usePathname } from "next/navigation";
 
 /* ============ NAV DATA ============ */
 const loanTypes = [
-  { name: "Personal Loan", href: "/loans/personal" },
-  { name: "Instant Loan", href: "/loans/instant" },
+  { name: "Personal Loan", href: "/personal-loan" },
+  { name: "Instant Loan", href: "/InstantLoan" },
   { name: "Business Loan", href: "/loans/business" },
   { name: "Two-Wheeler Loan", href: "/loans/two-wheeler" },
   { name: "Car Loan", href: "/loans/car" },

@@ -26,7 +26,7 @@ const loanOptions = [
       "Explore short-term borrowing options for planned or unexpected expenses.",
     icon: Zap,
     amount: "As per lender",
-    href: "/loans/instant",
+    href: "/InstantLoan",
     tag: "Quick Access",
     color: "green",
   },
@@ -36,7 +36,7 @@ const loanOptions = [
       "Explore financing options for personal expenses and important plans.",
     icon: Wallet,
     amount: "As per lender",
-    href: "/loans/personal",
+    href: "/personal-loan",
     tag: "Flexible Use",
     color: "blue",
   },
@@ -541,7 +541,7 @@ export default function QuickLoansPage() {
 
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
               <Link
-                href="/loans/personal"
+                href="/personal-loan"
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-400 px-5 py-3 text-sm font-extrabold text-[#062b2a] transition hover:bg-emerald-300"
               >
                 Explore Personal Loans
