@@ -67,7 +67,6 @@ export default function PersonalLoan() {
           setIsLoadingLenders(true);
         }
 
-        // Fetch Eligible Lenders
         const lenderResponse = await lenderslist(phone);
 
         if (isMounted) {
@@ -105,7 +104,6 @@ export default function PersonalLoan() {
     };
   }, [openOtpModal, openModal]);
 
-  // Initial Loading
   if (isChecking) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center bg-white">
@@ -139,21 +137,18 @@ export default function PersonalLoan() {
           </p>
         </div>
 
-        {/* Lender Loading */}
         {isLoadingLenders && (
           <div className="flex justify-center items-center py-12">
             <div className="w-9 h-9 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
           </div>
         )}
 
-        {/* Error */}
         {!isLoadingLenders && errorMessage && (
           <div className="text-center py-10">
             <p className="text-red-500 text-sm font-medium">{errorMessage}</p>
           </div>
         )}
 
-        {/* No Lenders */}
         {!isLoadingLenders && !errorMessage && loanProviders.length === 0 && (
           <div className="text-center py-10">
             <p className="text-gray-500 text-sm">
@@ -162,7 +157,6 @@ export default function PersonalLoan() {
           </div>
         )}
 
-        {/* Dynamic Lender Cards */}
         {!isLoadingLenders && loanProviders.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {loanProviders.map((provider, index) => (
@@ -170,8 +164,7 @@ export default function PersonalLoan() {
                 key={`${provider.name}-${index}`}
                 className="relative rounded-2xl p-6 bg-white border border-gray-200 shadow-lg hover:shadow-xl hover:border-emerald-400/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
               >
-                {/* Animated Top Offer Badge - First 4 Lenders */}
-                {index < 4 && (
+                {provider.loanAmount?.toLowerCase().includes("5 lakh") && (
                   <span className="absolute -top-3 right-4 z-10 overflow-hidden rounded-full px-3 py-1 text-[11px] font-bold text-white bg-gradient-to-r from-[#0a1535] via-emerald-600 to-[#0a1535] bg-[length:200%_auto] animate-[gradient_3s_ease_infinite] shadow-lg shadow-emerald-500/30 border border-emerald-300/40">
                     <span className="inline-flex items-center gap-1">
                       <span className="animate-pulse text-yellow-300">★</span>
@@ -181,7 +174,6 @@ export default function PersonalLoan() {
                 )}
 
                 <div>
-                  {/* Logo & Name */}
                   <div className="flex items-center gap-3 border-b border-gray-100 pb-4 mb-4">
                     <div className="w-12 h-12 shrink-0 rounded-xl bg-white border border-gray-100 p-1 flex items-center justify-center">
                       <img
