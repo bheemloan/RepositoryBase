@@ -43,3 +43,6 @@ export async function saveUserInfo(userData: Record<string, unknown>) {
 export async function lenderslist(phone: string) {
   return postApi("fetch/lenders/list", { phone });
 }
+export async function lenderslistSec(phone: string) {
+  return postApi("fetch/lenders/list/lenderslistSec", { phone });
+}

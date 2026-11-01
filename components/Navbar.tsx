@@ -187,11 +187,11 @@ export default function Navbar() {
                   </Link>
 
                   <Link
-                    href="/products/gold-loan"
+                    href="/CreditCard"
                     onClick={handleProductItemClick}
                     className={productLinkClass}
                   >
-                    Gold Loan
+                    Credit Card
                   </Link>
                 </div>
               )}

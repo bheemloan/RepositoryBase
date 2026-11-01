@@ -8,17 +8,18 @@ const ALLOWED_ENDPOINTS = [
   "getuserdata",
   "userinfo",
   "fetch/lenders/list",
+  "fetch/lenders/list/lenderslistSec",
 ];
 
 async function handleRequest(
   req: NextRequest,
-  context: { params: Promise<{ path: string[] }> }
+  context: { params: Promise<{ path: string[] }> },
 ) {
   try {
     if (!BACKEND_URL) {
       return NextResponse.json(
         { message: "Backend URL is not configured" },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
@@ -29,23 +30,20 @@ async function handleRequest(
     if (!ALLOWED_ENDPOINTS.includes(endpoint)) {
       return NextResponse.json(
         { message: "Invalid API endpoint" },
-        { status: 404 }
+        { status: 404 },
       );
     }
 
     const body = await req.json();
 
-    const backendResponse = await fetch(
-      `${BACKEND_URL}/${endpoint}`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(body),
-        cache: "no-store",
-      }
-    );
+    const backendResponse = await fetch(`${BACKEND_URL}/${endpoint}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(body),
+      cache: "no-store",
+    });
 
     const data = await backendResponse.json().catch(() => ({
       message: "Invalid backend response",
@@ -59,14 +57,15 @@ async function handleRequest(
 
     return NextResponse.json(
       { message: "Something went wrong" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
 
 export async function POST(
   req: NextRequest,
-  context: { params: Promise<{ path: string[] }> }
+  context: { params: Promise<{ path: string[] }> },
 ) {
   return handleRequest(req, context);
 }
+
