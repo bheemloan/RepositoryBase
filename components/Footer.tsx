@@ -57,7 +57,7 @@ export default function Footer() {
     "inline-block cursor-pointer text-xs text-slate-300/80 transition-colors duration-200 hover:translate-x-0.5 hover:text-emerald-300";
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-gradient-to-br from-[#0a1535] via-[#0a2a4a] to-emerald-950 pt-12 pb-6 text-sm text-slate-300">
+    <footer className="relative overflow-hidden rounded-t-3xl border-t border-white/10 bg-gradient-to-br from-[#0a1535] via-[#0a2a4a] to-emerald-950 pt-12 pb-6 text-sm text-slate-300">
       {/* Decorative Background Glows */}
       <div className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-emerald-400/[0.07] blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-blue-400/[0.07] blur-3xl" />

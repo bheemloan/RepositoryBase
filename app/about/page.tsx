@@ -67,7 +67,7 @@ export default function AboutPage() {
             </p>
           </div>
           <Link
-            href="/apply"
+            href="/personal-loan"
             className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-7 py-3 rounded-xl text-sm transition-all shadow-md active:scale-95"
           >
             Apply Now
@@ -151,9 +151,14 @@ export default function AboutPage() {
               One solution to each of your financial needs at your fingertip.
             </p>
             <div className="flex gap-3 pt-2">
-              <button className="bg-emerald-500 text-slate-950 px-4 py-2 rounded-lg text-xs font-bold hover:bg-emerald-400 transition-colors">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.keshvacredit.loan&hl=en"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block bg-emerald-500 text-slate-950 px-4 py-2 rounded-lg text-xs font-bold hover:bg-emerald-400 transition-colors"
+              >
                 Google Play
-              </button>
+              </a>
               <button className="bg-emerald-500 text-slate-950 px-4 py-2 rounded-lg text-xs font-bold hover:bg-emerald-400 transition-colors">
                 App Store
               </button>

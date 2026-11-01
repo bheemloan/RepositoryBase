@@ -93,3 +93,25 @@ export async function saveUserInfo(userData: Record<string, unknown>) {
     throw error;
   }
 }
+export async function lenderslist(phone: string) {
+  try {
+    const response = await fetch(`${BASE_URL}/fetch/lenders/list`, {
+      method: "POST",
+      headers: JSON_HEADERS,
+      body: JSON.stringify({ phone }),
+    });
+
+    const data = await response.json().catch(() => null);
+
+    if (!response.ok) {
+      throw new Error(
+        data?.message || `LenderList API Error: ${response.status}`,
+      );
+    }
+
+    return data;
+  } catch (error) {
+    console.error("LenderList API Error:", error);
+    throw error;
+  }
+}

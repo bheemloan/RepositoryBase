@@ -584,7 +584,7 @@ export const DashBoard = (props: {}) => {
             {loanTypes.map((loan, i) => (
               <div
                 key={i}
-                className="bg-white rounded-xl p-4 border border-slate-200 hover:shadow-lg hover:border-blue-400 transition group"
+                className="bg-emerald-100 rounded-xl p-4 border border-slate-200 hover:shadow-lg hover:border-emerald-200 transition group"
               >
                 <div className="w-10 h-10 rounded-lg bg-blue-50 group-hover:bg-blue-100 flex items-center justify-center text-xl mb-2.5">
                   {loan.icon}
@@ -606,7 +606,7 @@ export const DashBoard = (props: {}) => {
                     </p>
                   </div>
                 </div>
-                <button className="w-full mt-3 bg-[#0a1535] group-hover:bg-blue-600 text-white text-[11px] font-semibold py-1.5 rounded-md transition">
+                <button className="w-full mt-3 bg-[#0a1535] group-hover:bg-emerald-600 text-white text-[11px] font-semibold py-1.5 rounded-md transition">
                   Apply Now →
                 </button>
               </div>
@@ -667,10 +667,7 @@ export const DashBoard = (props: {}) => {
         </div>
       </section>
 
-      {/* =========================================================
-          6. INTERACTIVE CALCULATORS
-      ========================================================= */}
-      <section className="bg-[#0a1535] py-12 px-4 sm:px-8 lg:px-16 text-white">
+      <section className="mx-4 my-6 rounded-3xl bg-[#0a1535] px-4 py-8 sm:mx-6 sm:px-8 sm:py-10 lg:mx-10 lg:px-16 lg:py-12 text-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-8">
             <span className="text-[10px] font-bold text-blue-400 uppercase tracking-widest">
@@ -704,9 +701,6 @@ export const DashBoard = (props: {}) => {
         </div>
       </section>
 
-      {/* =========================================================
-          7. INVESTMENT & WEALTH
-      ========================================================= */}
       <section className="bg-white py-12 px-4 sm:px-8 lg:px-16">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-8">
@@ -775,7 +769,7 @@ export const DashBoard = (props: {}) => {
           9. CREDIT SCORE CHECK
       ========================================================= */}
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0a1535] via-[#10334b] to-[#116653] py-12 px-4 sm:px-8 lg:px-16 text-white">
+      <section className="relative overflow-hidden mx-4 my-6 sm:mx-6 lg:mx-10 rounded-3xl bg-gradient-to-br from-[#0a1535] via-[#10334b] to-[#116653] py-8 px-4 sm:px-8 lg:px-12 text-white">
         {/* Decorative Background Glows */}
         <div className="absolute -top-24 -right-16 w-72 h-72 bg-emerald-400/10 rounded-full blur-3xl" />
         <div className="absolute -bottom-24 -left-16 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl" />
