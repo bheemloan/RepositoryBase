@@ -1,11 +1,10 @@
 import { DashBoard } from "../components/DashBoard";
-import HomeBottomCard from "../components/HomeBottomCard";
-
+import LoanPopup from "../components/LoanPopup/LoanPopup";
 export default function Home() {
   return (
     <>
       <DashBoard />
-      {/* <HomeBottomCard /> */}
+      <LoanPopup />
     </>
   );
 }

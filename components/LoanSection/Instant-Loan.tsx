@@ -42,7 +42,6 @@ export default function InstantLoan() {
       }
 
       try {
-        // Step 1: Verify user
         const response = await getUserData(phone);
 
         const user = response?.data?.data ?? response?.data ?? response;
@@ -60,7 +59,6 @@ export default function InstantLoan() {
           return;
         }
 
-        // Step 2: Fetch Instant Loan Lenders
         try {
           const lenderResponse = await lenderslistSec(phone);
 
