@@ -4,7 +4,7 @@ import { useState, useRef } from "react";
 import Cookies from "js-cookie";
 import { useOtpModal } from "@/context/OtpModalContext";
 import { sendOtp, verifyOtp } from "../components/ApiService/userApiServices";
-
+import Link from "next/link";
 export const UserOtpModal = () => {
   const { isOtpOpen, closeOtpModal } = useOtpModal();
 
@@ -239,11 +239,15 @@ export const UserOtpModal = () => {
                 {loading ? "Sending Code..." : "Continue with OTP ➔"}
               </button>
 
-              <p className="mt-2 text-center text-[11px] text-slate-400">
+              <p className="mt-1 text-center text-[11px] text-slate-400">
                 By continuing, you agree to BheemLoan's{" "}
-                <span className="cursor-pointer text-emerald-300 underline">
+                <Link
+                  href="/terms"
+                  onClick={resetModal}
+                  className="cursor-pointer text-emerald-300 underline hover:text-emerald-200"
+                >
                   Terms & Conditions
-                </span>
+                </Link>
               </p>
             </form>
           ) : (

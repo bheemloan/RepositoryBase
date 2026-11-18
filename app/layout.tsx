@@ -8,7 +8,7 @@ import { ModalProvider } from "@/context/ModalContext"; //
 import { OtpModalProvider } from "@/context/OtpModalContext"; //
 import { UserGlobleForm } from "@/components/UserGlobleForm"; //
 import { UserOtpModal } from "@/context/UserOtpModal"; //
-
+import { InitialLoader } from "@/components/InitialLoader";
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 const inter = Inter({ subsets: ["latin"] });
 
@@ -25,15 +25,17 @@ export default function RootLayout({
   return (
     <html lang="en" className={cn("font-sans", geist.variable)}>
       <body className={inter.className}>
-        <ModalProvider>
-          <OtpModalProvider>
-            <Navbar />
-            <main>{children}</main>
-            <Footer />
-            <UserGlobleForm />
-            <UserOtpModal />
-          </OtpModalProvider>
-        </ModalProvider>
+        <InitialLoader>
+          <ModalProvider>
+            <OtpModalProvider>
+              <Navbar />
+              <main>{children}</main>
+              <Footer />
+              <UserGlobleForm />
+              <UserOtpModal />
+            </OtpModalProvider>
+          </ModalProvider>
+        </InitialLoader>
       </body>
     </html>
   );
