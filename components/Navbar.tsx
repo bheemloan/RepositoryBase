@@ -92,6 +92,23 @@ export default function Navbar() {
     openOtpModal();
   };
 
+  // Protected navigation handler for Credit Card (or any protected route)
+  const handleProtectedNavigation = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    path: string,
+  ) => {
+    const phone = Cookies.get("phone");
+    const token = Cookies.get("token");
+
+    if (!phone || !token) {
+      e.preventDefault(); // Page navigation rokne ke liye
+      openOtpModal(); // Modal open karne ke liye
+    } else {
+      router.push(path); // Agar logged in hai toh redirect karega
+      handleProductItemClick();
+    }
+  };
+
   const navLinkClass =
     "whitespace-nowrap transition-colors duration-200 hover:text-emerald-300 cursor-pointer";
 
@@ -186,9 +203,10 @@ export default function Navbar() {
                     Home Loan
                   </Link>
 
+                  {/* Protected Credit Card Link */}
                   <Link
                     href="/CreditCard"
-                    onClick={handleProductItemClick}
+                    onClick={(e) => handleProtectedNavigation(e, "/CreditCard")}
                     className={productLinkClass}
                   >
                     Credit Card
@@ -210,15 +228,15 @@ export default function Navbar() {
 
           {/* Desktop Action Buttons */}
           <div className="hidden md:flex shrink-0 items-center gap-2 lg:gap-3">
-            <Link
-              href="/credit-score"
-              className="hidden xl:flex items-center gap-2 rounded-lg border border-white/20 bg-white/[0.08] px-3 py-2 transition-all hover:border-emerald-300/50 hover:bg-emerald-400/10"
-            >
-              <div className="h-3 w-6 rounded-t-full bg-gradient-to-r from-red-500 via-yellow-400 to-emerald-400" />
-              <span className="whitespace-nowrap text-[10px] font-bold uppercase tracking-wider">
-                Free Credit Score
-              </span>
-            </Link>
+            {/* <Link */}
+            {/*   href="/credit-score" */}
+            {/*   className="hidden xl:flex items-center gap-2 rounded-lg border border-white/20 bg-white/[0.08] px-3 py-2 transition-all hover:border-emerald-300/50 hover:bg-emerald-400/10" */}
+            {/* > */}
+            {/*   <div className="h-3 w-6 rounded-t-full bg-gradient-to-r from-red-500 via-yellow-400 to-emerald-400" /> */}
+            {/*   <span className="whitespace-nowrap text-[10px] font-bold uppercase tracking-wider"> */}
+            {/*     Free Credit Score */}
+            {/*   </span> */}
+            {/* </Link> */}
 
             <button
               type="button"
@@ -405,12 +423,16 @@ export default function Navbar() {
                       Home Loan
                     </Link>
 
+                    {/* Mobile Protected Credit Card Link */}
                     <Link
-                      href="/products/gold-loan"
-                      onClick={closeMobileMenu}
+                      href="/CreditCard"
+                      onClick={(e) => {
+                        handleProtectedNavigation(e, "/CreditCard");
+                        closeMobileMenu();
+                      }}
                       className={navLinkClass}
                     >
-                      Gold Loan
+                      Credit Card
                     </Link>
                   </div>
                 )}
@@ -458,7 +480,7 @@ export default function Navbar() {
                   <Link
                     href="/profile"
                     onClick={closeMobileMenu}
-                    className="block w-full py-2.5 text-center rounded-lg bg-emerald-400/10 text-emerald-200 text-xs font-semibold border border-emerald-400/30"
+                    className="block w-full py-2.5 text-center rounded-lg bg-emerald-400/10text-emerald-200 text-xs font-semibold border border-emerald-400/30"
                   >
                     Profile Settings
                   </Link>

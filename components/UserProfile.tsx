@@ -35,7 +35,7 @@ export default function UserProfilePage() {
         }
       } catch (err) {
         console.error("Profile API Error:", err);
-        setError("Data load karne mein error aaya.");
+        setError("Please Check Internet...");
       } finally {
         setLoading(false);
       }
