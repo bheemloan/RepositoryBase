@@ -6,7 +6,7 @@ import { BlogSheet } from "../components/BlogSheet/BlogSheet";
 import { useOtpModal } from "@/context/OtpModalContext";
 import Cookies from "js-cookie";
 import { useRouter } from "next/navigation";
-
+import Image from "next/image";
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProductOpen, setIsProductOpen] = useState(false);
@@ -125,10 +125,14 @@ export default function Navbar() {
             onClick={closeMobileMenu}
             className="flex shrink-0 items-center text-2xl font-bold tracking-wide"
           >
-            <span className="text-white">Bheem</span>
-            <span className="text-emerald-300">Loan</span>
+            <Image
+              src="/images/Logo.png"
+              alt="BeemLoan Logo"
+              width={160}
+              height={50}
+              priority
+            />
           </Link>
-
           <div className="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-7 text-sm font-medium">
             <Link href="/" className={navLinkClass}>
               Home
