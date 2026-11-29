@@ -1,5 +1,5 @@
 "use client";
-
+import Image from "next/image";
 import Link from "next/link";
 import { BlogSheet } from "../components/BlogSheet/BlogSheet";
 import { usePathname } from "next/navigation";
@@ -67,10 +67,15 @@ export default function Footer() {
         <div className="space-y-4">
           <Link
             href="/"
-            className="inline-block text-2xl font-bold tracking-wide"
+            className="flex shrink-0 items-center text-2xl font-bold tracking-wide"
           >
-            <span className="text-white">Bheem</span>
-            <span className="text-emerald-300">Loan</span>
+            <Image
+              src="/images/Logo.png"
+              alt="BeemLoan Logo"
+              width={180}
+              height={60}
+              priority
+            />
           </Link>
 
           <p className="text-xs leading-relaxed text-slate-300/80">

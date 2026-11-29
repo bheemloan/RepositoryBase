@@ -252,7 +252,7 @@ export default function HomeBottomCard() {
               <button
                 onClick={handleExploreClick}
                 disabled={isLoading}
-                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-500 py-2.5 text-xs font-black text-slate-950 shadow-lg shadow-emerald-500/25 transition hover:-translate-y-0.5 hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-75 sm:py-3"
+                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-500 py-2.5 text-xs font-black text-white shadow-lg shadow-emerald-500/25 transition hover:-translate-y-0.5 hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-75 sm:py-3"
               >
                 {isLoading ? "Verifying..." : "Explore Personal Loans →"}
               </button>

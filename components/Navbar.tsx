@@ -313,7 +313,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={handleApplyNow}
-                className="bg-emerald-400 hover:bg-emerald-300 text-[#0a1535] text-xs lg:text-sm font-bold px-4 py-2 rounded-lg transition-all shadow-md hover:scale-105"
+                className="bg-emerald-400 hover:bg-emerald-300 text-[#0a1535] text-white lg:text-sm font-bold px-4 py-2 rounded-lg transition-all shadow-md hover:scale-105"
               >
                 Login
               </button>
