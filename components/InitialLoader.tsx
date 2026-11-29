@@ -159,7 +159,7 @@ export function InitialLoader({ children }: { children: React.ReactNode }) {
             </div>
 
             {/* RIGHT SIDE TEXT: Loan */}
-            <h1 className="loan-right-anim text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-emerald-600 select-none drop-shadow-sm">
+            <h1 className="loan-right-anim text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-emerald-600 select-none drop-shadow-sm">
               Loan
             </h1>
           </div>
