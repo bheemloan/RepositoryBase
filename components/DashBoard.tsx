@@ -1008,7 +1008,7 @@ export const DashBoard = (props: {}) => {
               </h2>
 
               <p className="text-slate-600 text-base sm:text-lg leading-8 mb-7">
-                Founded in 2020, BheemLoan is on a mission to democratise access
+                Founded in 2027, BheemLoan is on a mission to democratise access
                 to financial products across India. We connect millions of
                 borrowers with trusted lenders through our technology-driven
                 marketplace.

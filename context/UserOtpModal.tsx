@@ -234,7 +234,7 @@ export const UserOtpModal = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-400 p-4 font-extrabold text-[#0a1535] shadow-xl shadow-emerald-400/20 transition-all hover:scale-[1.01] hover:bg-emerald-300 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-400 p-4 font-extrabold text-white shadow-xl shadow-emerald-400/20 transition-all hover:scale-[1.01] hover:bg-emerald-300 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {loading ? "Sending Code..." : "Continue with OTP ➔"}
               </button>
